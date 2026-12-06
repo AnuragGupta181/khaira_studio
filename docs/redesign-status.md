@@ -1,6 +1,6 @@
 # Redesign status
 
-As of 2026-12-07. Branch `redesign-homepage`, nothing committed yet.
+As of 2026-12-07. Committed and merged to `main` (`b15f15b`), deployed to Vercel production. The task list is in [plan.md](plan.md).
 
 Every page of the site now runs on the design kit, and the company name reads "Khaira Digital Solutions" everywhere on the site.
 
@@ -64,4 +64,4 @@ The Contact page will need two waivers when gated: `copy-headings` on the FAQ qu
 - [ ] The marketing photo shows part of an Apple logo at 768 px. Swap it?
 - [ ] Keep the two-line name in the header, or one line to satisfy the gate's `nav` rule?
 - [ ] Redo the brag video and the `brand/` lockups with the new name?
-- [ ] Commit the work on `redesign-homepage`?
+- [x] Commit the work on `redesign-homepage`? Done: merged to `main` and deployed (2026-12-07).

@@ -4,6 +4,7 @@ Working notes for the Khaira Digital Solutions website. Start with `CLAUDE.md` a
 
 | File | What it covers |
 | --- | --- |
+| [plan.md](plan.md) | Live task list: done, in progress, assigned, to do. Read first and tick as you go |
 | [redesign-status.md](redesign-status.md) | Where the redesign stands: every page, the rename, check results, open questions |
 | [pages.md](pages.md) | Each page's files, dealt hero and moment, pictures; how to add a page |
 | [assets.md](assets.md) | Illustrations, photographs, icons, brand mark and product screens |

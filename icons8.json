@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "icons": {
+    "pack": "fluent",
+    "sizes": [96],
+    "color": "original",
+    "items": {
+      "agentic-chatbots": { "id": "79UfeEN6JkZ8", "commonName": "chatbot" },
+      "ai-guardrails": { "id": "QTGfE6nhdHK0", "commonName": "ai-guardrails" },
+      "chatbot-integration": { "id": "C1OCwIwaZCVt", "commonName": "message-bot" }
+    }
+  }
+}

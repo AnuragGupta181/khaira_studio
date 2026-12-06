@@ -5,7 +5,7 @@ import { PROCESS } from "@/lib/site";
 
 export const metadata = {
   title: "Photo credits",
-  description: "Sources and licences of the photographs used on the Khaira Studio website.",
+  description: "Sources and licences of the photographs used on the Khaira Digital Solutions website.",
   alternates: { canonical: "/credits" },
 };
 
@@ -32,7 +32,7 @@ export default function CreditsPage() {
           <a className="link" href="https://icons8.com" rel="noopener">
             Icons8
           </a>
-          . The illustrations are drawn in code by Khaira Studio.
+          . The illustrations are our own, drawn by Khaira Digital Solutions.
         </p>
         <ul className="rows">
           {entries.map((c) => (

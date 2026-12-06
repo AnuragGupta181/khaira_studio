@@ -1,0 +1,15 @@
+/* Advertise page rules the design kit does not cover. */
+
+/* Schibsted sets wide: the split hero takes the kit's column step for its h1. */
+.hero--split { --ly-h1: var(--ly-h1-col); }
+
+/* The product screen keeps its top-left corner, where its header and main button are. */
+#growth .mo-pc__visual--screen > img { object-position: left top; }
+
+/* At rest on a tablet the three steps fit one screen with wider, lower pictures; on a phone they take two. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #growth[data-moment]:not(.is-live) .mo-pc__visual > img { aspect-ratio: 2 / 1; }
+}
+@media (max-width: 639px) {
+  main > #growth[data-moment]:not(.is-live) { height: calc(2 * 100lvh); min-height: 0; }
+}

@@ -38,3 +38,6 @@ tiles/
 # design kit checker output, rewritten on every run
 .taste-skill/gate/
 .taste-skill/build.json
+
+# local video renders
+/brag-output

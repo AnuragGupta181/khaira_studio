@@ -22,7 +22,7 @@ import "./home.css";
 
 export const metadata = {
   title: {
-    absolute: "Khaira Studio: AI and software, built for real users",
+    absolute: "Khaira Digital Solutions: AI and software, built for real users",
   },
   alternates: { canonical: "/" },
 };
@@ -241,7 +241,7 @@ export default function Home() {
         </div>
       </section>
 
-      {/* PRODUCTS: the two platforms, their real screens */}
+      {/* PRODUCTS: the three platforms, their real screens */}
       <section
         className="section ground-surface"
         id="products"
@@ -253,14 +253,14 @@ export default function Home() {
             <h2 id="products-h">
               Our products.{" "}
               <span className="muted">
-                Two platforms we designed, built and run.
+                Three platforms we designed, built and run.
               </span>
             </h2>
           </div>
           <div className="grid fill">
             {PRODUCTS.map((p) => (
               <article
-                className="card card--row card--open span-6"
+                className="card card--row card--open span-4"
                 key={p.name}
               >
                 <ProductCarousel name={p.name} screens={p.screens} />

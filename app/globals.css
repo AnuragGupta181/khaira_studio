@@ -10,6 +10,7 @@
 @source not "../shots";
 @source not "../public/assets";
 @source not "../CLAUDE.md";
+@source not "../docs";
 
 /* Pages built on the design kit use kit class names (start-7, grid, span-6) that are also
    Tailwind utility names (start-7 = inset-inline-start). Keep them out of the scan so
@@ -19,6 +20,22 @@
 @source not "./components/SiteFooter.js";
 @source not "./credits";
 @source not "./components/ProductCarousel.js";
+@source not "./about";
+@source not "./projects";
+@source not "./contact";
+@source not "./consultancy";
+@source not "./marketing";
+@source not "./advertise";
+@source not "./business";
+@source not "./legal";
+@source not "./help";
+@source not "./accessibility";
+@source not "./report-abuse";
+@source not "./components/LegalPageLayout.js";
+@source not "./components/ProjectCarouselCard.jsx";
+@source not "../brag-output";
+@source not "../brand";
+@source not "./components/BrandMark.js";
 
 /* The older inner pages use Tailwind's `grid` utility, so Tailwind emits `.grid { display: grid }`
    in its utilities layer, which outranks the kit layer. The kit stacks a split with a fill photo
@@ -27,6 +44,38 @@
   .grid.fill:has(> .frame--fill) { display: flex; }
 }
 
+/* Brand symbol (app/components/BrandMark.js): square, pixels in the brand blue, a lighter blue on dark grounds. */
+@layer components {
+  .brand-mark { flex: none; width: 24px; height: 24px; }
+  .brand-mark__px { fill: var(--p-accent); }
+  .ground-inverse .brand-mark__px { fill: #60a5fa; }
+  /* The company name as a two-line lockup: it fits beside the nav links at 1024 and on a 320px phone. */
+  .brand-name { display: inline-grid; gap: 3px; font-size: 20px; line-height: 1; white-space: nowrap; }
+  .brand-name__suffix { font: 500 13px/1 var(--font-text); letter-spacing: 0.01em; color: var(--muted); }
+  .ground-inverse .brand-name__suffix, .footer--dark .brand-name__suffix { color: var(--p-inv-muted); }
+  @media (max-width: 639px) { .brand-name { font-size: 18px; } }
+}
+
 /* Colour, type and spacing tokens come from the design kit (public/assets/system.css)
    and the palette block in app/layout.js. Do not redefine --muted, --accent, --card,
    --line or --ink here: unlayered tokens would override the kit's. */
+
+/* Photo hero on a tablet and a phone (homepage, consultancy): the kit keeps it a full screen tall,
+   which leaves an empty band under the buttons. Let it end with its words and keep the photo short. */
+@media (max-width: 1023px) {
+  main > .hero--photo { height: auto; min-height: 0; padding-bottom: var(--s-6); --photo: min(38svh, 50vw); }
+}
+@media (max-width: 639px) {
+  main > .hero--photo { --photo: 34svh; }
+}
+
+/* Footer fine print: the copyright, then the legal links in one row; on a phone the links take their own line. */
+.footer__fine { display: flex; flex-wrap: wrap; align-items: center; column-gap: var(--s-5); }
+.footer__links { display: inline-flex; flex-wrap: wrap; column-gap: var(--s-4); }
+@media (max-width: 639px) { .footer__copy { flex-basis: 100%; } }
+
+/* Photo hero on a small laptop (1024-1279): the word box is half the screen, so the kit's largest h1
+   split long words ("Architectur-e"). Scale the h1 with the screen there so every word fits whole. */
+@media (min-width: 1024px) and (max-width: 1279px) {
+  main > .hero--photo h1 { font-size: min(var(--ly-h1-xl), 4.6vw); }
+}

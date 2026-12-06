@@ -1,0 +1,54 @@
+/* About page rules the design kit does not cover. */
+
+/* Schibsted sets wide: the split h1 takes the kit's 64/40 step so a 45-character line stays on three lines. */
+.hero--split { --ly-h1: var(--ly-h1-col); }
+
+/* Tablet, held upright: the lists sit two across so each section stays one screen. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #team .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-6); }
+  #team .rows > li:nth-child(2) { padding-top: 0; }
+  #team .develop { aspect-ratio: 16 / 9; }
+}
+
+/* The hero's illustration is drawn on white: it sits whole in a white frame with the page hairline. */
+.hero__media--art { background: var(--bg); border: 1px solid var(--line); }
+.hero__media--art > img { object-fit: contain; }
+
+/* picture-develops: the section's one photograph, as tall as the list beside it. */
+.develop { margin: 0; border-radius: var(--r-lg); overflow: hidden; height: min(540px, var(--ly-fit, 540px)); }
+.develop > img { display: block; width: 100%; height: 100%; object-fit: cover; }
+@media (max-width: 1023px) { .develop { height: auto; aspect-ratio: 4 / 3; margin-top: var(--s-7); } }
+
+/* The two service lists sit side by side in the left half; the photograph takes the right. */
+.svc-lists { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-5); align-content: start; }
+@media (max-width: 639px) { .svc-lists { grid-template-columns: 1fr; row-gap: var(--s-7); } }
+
+/* Service names, each with its icon, closed by the page hairline. */
+.names { list-style: none; margin: 0; padding: 0; }
+.names > li { display: flex; align-items: center; gap: var(--s-3); min-height: 48px; border-bottom: 1px solid var(--line); font-size: var(--t-body); font-weight: 500; }
+
+/* The tools: six across, the real mark over the name and its job. */
+.toolframe { display: block; background: var(--bg); padding: var(--s-7); }
+.toolgrid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-7) var(--s-5); }
+.toolgrid > li { display: grid; justify-items: start; gap: var(--s-1); }
+.toolgrid__ic { height: 40px; width: auto; margin-bottom: var(--s-3); }
+.toolgrid__ic--land { height: 28px; margin-block: 6px calc(6px + var(--s-3)); }
+.toolgrid__name { font-weight: 500; }
+.toolgrid__role { color: var(--muted); font-size: var(--t-small); }
+@media (max-width: 1023px) { .toolframe { padding: var(--s-6); } }
+@media (max-width: 767px) { .toolgrid { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 639px) {
+  .toolframe { padding: var(--s-5); }
+  .toolgrid { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s-5) var(--s-3); }
+  .toolgrid__role { display: none; }
+  .toolgrid__name { font-size: var(--t-small); overflow-wrap: anywhere; }
+}
+
+/* Company facts under the tools. */
+.facts { margin: var(--s-7) 0 0; }
+.facts dt { font-size: var(--t-label); font-weight: 500; color: var(--muted); }
+.facts dd { margin: var(--s-1) 0 0; font-size: var(--t-body); }
+@media (max-width: 639px) { .facts { margin-top: var(--s-6); gap: var(--s-4); } }
+
+/* Stacked, the float card would sit on the desks: the illustration shows whole on its own. */
+@media (max-width: 1023px) { .hero__media--art .ly-float { display: none; } }

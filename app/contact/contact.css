@@ -1,0 +1,54 @@
+/* Contact page rules the design kit does not cover. */
+
+/* Contact line: an icon beside the email address. */
+.contact-line { display: flex; align-items: flex-start; gap: var(--s-3); font-style: normal; }
+.contact-line .ic { margin-top: 2px; }
+
+/* Code-drawn illustrations in a text column: full column width, no frame. */
+.art { display: block; width: 100%; height: auto; }
+#proposal .art { max-width: 480px; }
+#questions .art { max-width: 440px; margin-top: var(--s-4); mix-blend-mode: multiply; }
+/* The .wrap is its own stacking context: it takes the section's ground so the white drawing blends into it. */
+#questions > .wrap { background-color: inherit; }
+
+/* The enquiry form sits on the alternate ground, as the booking-form recipe asks. */
+#proposal .card { background: var(--g-alt); }
+#proposal .field textarea { min-height: 200px; }
+@media (min-width: 1024px) { #proposal .field textarea { min-height: clamp(200px, 100svh - 560px, 400px); } }
+
+/* The open answers spread down the whole screen, so the FAQ ends where the section does. */
+#questions .faq { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+@media (max-width: 639px) {
+  #questions .grid.fill { height: 100%; grid-template-rows: auto 1fr; }
+}
+
+/* The film hero: Schibsted sets wide, so the box gets room for a three-line h1 at the hero's 42 characters. */
+.hero--film { --ly-h1: var(--ly-h1-col); }
+@media (min-width: 1024px) {
+  .hero--film .hero__over > :first-child { max-width: 680px; }
+  .hero--film .hero__over h1 { max-width: none; }
+}
+@media (max-width: 639px) {
+  .hero--film { --ly-h1: 32px; }
+  .hero--film .hero__over > :first-child { padding: var(--s-4); }
+  .hero--film .hero__over h1 { max-width: none; }
+}
+
+/* Tablet: the letterbox drawing narrows so the form section stays one screen. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #proposal .art { max-width: 340px; }
+  #proposal .grid > .card { grid-column: 1 / -1; }
+}
+
+/* pinned-chapters at rest: wide, low pictures on the tablet so the steps hold one screen;
+   on a phone the stacked steps take exactly two screens. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #steps:not(.is-live) .mo-pc__visual > img { aspect-ratio: 16 / 9; }
+}
+@media (max-width: 639px) {
+  main > #steps[data-moment]:not(.is-live) { height: calc(2 * 100lvh); }
+  /* the steps spread down both screens, so the section ends on its last step, not on an empty band */
+  #steps:not(.is-live) > .mo-pc__grid { height: 100%; grid-template-rows: minmax(0, 1fr); align-content: stretch; }
+  #steps:not(.is-live) .mo-pc__text { align-self: stretch; grid-template-rows: auto 1fr auto; }
+  #steps:not(.is-live) .mo-pc__steps { align-content: space-between; }
+}

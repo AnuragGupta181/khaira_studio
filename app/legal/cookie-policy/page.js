@@ -1,9 +1,16 @@
 import LegalPageLayout from '@/app/components/LegalPageLayout';
 
+export const metadata = {
+  title: 'Cookie policy',
+  description:
+    'How Khaira Digital Solutions Private Limited uses cookies and browser tracking on this website, and how to turn them off.',
+  alternates: { canonical: '/legal/cookie-policy' },
+};
+
 const sections = [
   {
     id: 'what-are-cookies',
-    heading: '1. What Are Cookies?',
+    heading: '1. What are cookies?',
     content: (
       <p>
         Cookies are small text files stored on your computer or mobile device when you visit our website. They help us enhance website performance, remember user preferences, analyze traffic trends, and optimize digital ad campaigns.
@@ -12,22 +19,22 @@ const sections = [
   },
   {
     id: 'types-of-cookies',
-    heading: '2. Types of Cookies We Use',
+    heading: '2. Types of cookies we use',
     content: (
-      <div className="space-y-2">
-        <p>We utilize the following cookie categories:</p>
-        <ul className="list-disc pl-5 space-y-1">
-          <li><strong>Essential Cookies:</strong> Critical for navigation, page loads, and secure logins.</li>
-          <li><strong>Analytics Cookies:</strong> Help us understand visitor engagement, popular portfolio items, and traffic sources (e.g., Google Analytics).</li>
-          <li><strong>Functional Cookies:</strong> Remember your preferred language or form auto-fills.</li>
-          <li><strong>Marketing Cookies:</strong> Used to display relevant ad campaigns across social platforms.</li>
+      <>
+        <p>We use the following cookie categories:</p>
+        <ul>
+          <li><strong>Essential cookies:</strong> critical for navigation, page loads, and secure logins.</li>
+          <li><strong>Analytics cookies:</strong> help us understand visitor engagement, popular portfolio items, and traffic sources (for example, Google Analytics).</li>
+          <li><strong>Functional cookies:</strong> remember your preferred language or form auto-fills.</li>
+          <li><strong>Marketing cookies:</strong> used to display relevant ad campaigns across social platforms.</li>
         </ul>
-      </div>
+      </>
     ),
   },
   {
     id: 'managing-cookies',
-    heading: '3. Managing & Disabling Cookies',
+    heading: '3. Managing and disabling cookies',
     content: (
       <p>
         You can control or disable cookies via your browser settings at any time. Please note that disabling essential cookies may impact certain interactive features on our website.
@@ -39,8 +46,8 @@ const sections = [
 export default function CookiePolicyPage() {
   return (
     <LegalPageLayout
-      title="Cookie Policy"
-      subtitle="Information on how cookies and browser tracking technologies are utilized by Khaira Digital Solutions Private Limited."
+      title="Cookie policy"
+      subtitle="How cookies and browser tracking technologies are used by Khaira Digital Solutions Private Limited."
       lastUpdated="August 2026"
       sections={sections}
     />

@@ -1,35 +1,11 @@
+// Share card for /projects; the title, description and canonical come from app/projects/page.js.
 export const metadata = {
-  title: "Featured Production Case Studies & Engineering Projects",
-  description:
-    "Explore flagship production case studies engineered by Khaira Studio, including CityWeaver Smart City Governance GIS Platform (cityweaver.in) and Write Here Interactive EdTech Platform.",
-  keywords: [
-    "CityWeaver Platform",
-    "CityWeaver GIS",
-    "Write Here Platform",
-    "Smart City Urban Governance",
-    "Interactive E-Learning EdTech Whiteboard",
-    "Khaira Studio Case Studies",
-    "Fullstack Production Projects",
-    "Next.js GIS GeoJSON",
-    "WebSockets Real-time Platform",
-    "Cloud Architecture Azure AWS",
-  ],
-  alternates: {
-    canonical: "https://khairadigitalsolutions.com/projects",
-  },
   openGraph: {
-    title: "Production Case Studies | CityWeaver & Write Here | Khaira Studio",
+    title: "Products by Khaira Digital Solutions",
     description:
-      "Explore production case studies featuring real-time spatial data, interactive whiteboards, Next.js, WebSockets, GIS mapping, and cloud deployments.",
+      "CityWeaver, Write Here and GroLo: three web and mobile platforms Khaira Digital Solutions designed, built and runs.",
     url: "https://khairadigitalsolutions.com/projects",
-    images: [
-      {
-        url: "/cityweaver/1.png",
-        width: 1200,
-        height: 630,
-        alt: "CityWeaver Platform Case Study",
-      },
-    ],
+    images: [{ url: "/products/cityweaver-1.webp", width: 1280, height: 642, alt: "The CityWeaver home screen" }],
   },
 };
 

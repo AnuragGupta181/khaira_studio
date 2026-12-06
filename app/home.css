@@ -22,10 +22,10 @@
 .pc__dot[aria-current="true"]::before { background: var(--accent); width: 20px; }
 @media (prefers-reduced-motion: reduce) { .pc__slide, .pc__slide[data-on] { transition: none; } }
 
-/* The eight engineering services read as two short columns beside the photograph. */
+/* The AI and engineering services read as two short columns beside the photograph. */
 @media (min-width: 640px) {
-  #engineering .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-6); align-content: start; }
-  #engineering .rows > li:nth-child(2) { padding-top: 0; }
+  :is(#ai, #engineering) .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-6); align-content: start; }
+  :is(#ai, #engineering) .rows > li:nth-child(2) { padding-top: 0; }
 }
 
 /* Contact lines: an icon beside the address and the email. */
@@ -37,7 +37,7 @@
 #proposal .field textarea { min-height: 200px; }
 
 @media (max-width: 1279px) { .pc { --pc-h: 240px; } }
-@media (max-width: 639px) { .pc { --pc-h: clamp(200px, 36svh, 300px); } .pc__slide img { object-position: left top; } }
+@media (max-width: 639px) { .pc { --pc-h: clamp(170px, 22svh, 220px); } .pc__slide img { object-position: left top; } }
 
 /* The open answers spread down the whole screen, so the FAQ ends where the section does. */
 #questions .faq { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }

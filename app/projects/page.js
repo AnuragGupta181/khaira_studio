@@ -1,114 +1,214 @@
-"use client";
+/* eslint-disable @next/next/no-img-element -- the design kit sizes and swaps plain <img> elements itself */
+/*
+  type: service (site-kind other), the Projects page on the homepage's system
+  deal: hero film (the projects illustration in the cinema frame, the words in the inverse box, no play
+        control: there is no film), moment photo-chapters in #products (one chapter per product, its
+        first screen), nav, close and footer shared from the layout
+  Product screens are the client's own (public/products). The illustration is drawn in code with
+  anidoodle (source: ../khaira-art). Tool icons are the tools' own marks in public/assets/icons.
+*/
+import { MAIN_ACTION, PRODUCTS } from "@/lib/site";
+import ProductCarousel from "../components/ProductCarousel";
+import "./projects.css";
 
-import React, { useState, useEffect, useRef } from "react";
-import Image from 'next/image';
-import Link from "next/link";
-import ProjectCarouselCard from "@/app/components/ProjectCarouselCard";
-
-const featuredProjects = [
-  {
-    title: "CityWeaver Platform",
-    link: "https://cityweaver.in/",
-    category: "Smart City & Urban Governance",
-    description: "Enterprise smart city portal and GIS infrastructure platform delivering real-time spatial data visualization, urban planning analytics, and municipal workflow automation.",
-    techStack: ["Next.js", "GeoJSON / GIS", "Node.js", "PostgreSQL", "Cloud (Azure)"],
-    images: [
-      "/cityweaver/1.png",
-      "/cityweaver/2.png",
-      "/cityweaver/3.png",
-      "/cityweaver/4.png",
-    ]
-  },
-  {
-    title: "Write Here Platform",
-    link: "#",
-    category: "Interactive E-Learning & Teaching",
-    description: "Interactive e-learning and online teaching platform facilitating virtual classrooms, real-time course administration, digital whiteboard tools, and student engagement.",
-    techStack: ["React", "WebSockets", "TailwindCSS", "Node.js", "Cloud Deployment"],
-    images: [
-      "/teaching/1.jpeg",
-      "/teaching/2.jpeg",
-      "/teaching/3.jpeg",
-    ]
-  }
-];
-
-const ProjectPage = () => {
-  const canvasRef = useRef(null);
-
-  useEffect(() => {
-    if (canvasRef.current) {
-      canvasRef.current.enable();
-    }
-  }, []);
-
-  return (
-    <div className="bg-white text-gray-900 min-h-screen">
-      {/* Mobile Hero View (Clean full width edge-to-edge with generous top gap) */}
-      <section className="sm:hidden relative w-full bg-gradient-to-br from-blue-50 via-indigo-50 to-slate-50 pt-32 pb-16 px-6 text-center border-b border-gray-100">
-        <h1 className="text-4xl font-extrabold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent leading-tight mb-4 mt-4">
-          Featured Projects
-        </h1>
-        <p className="text-sm font-medium text-gray-700 leading-relaxed max-w-xl mx-auto mt-2">
-          Explore our flagship engineering case studies featuring interactive image carousels, live platform links, and fullstack technology architectures.
-        </p>
-      </section>
-
-      {/* Desktop Hero View */}
-      <div className="hidden sm:block relative w-full min-h-screen bg-gradient-to-br from-blue-500/5 via-indigo-500/5 to-cyan-500/5">
-        <div className="min-h-screen w-full flex items-center justify-center pt-24">
-          <div className="w-full min-h-screen flex flex-col items-center justify-center px-4 py-20">
-            <section className="relative w-full min-h-[80vh] flex items-center justify-center py-20">
-
-              {/* Hero Content with Gap below Top Header */}
-              <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24">
-                <h1 className="text-6xl lg:text-7xl m-6 font-extrabold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent leading-tight">
-                  Featured Projects
-                </h1>
-
-                <p className="text-lg md:text-xl font-medium text-gray-700 leading-relaxed max-w-3xl mx-auto mt-6 px-2">
-                  Explore our flagship engineering case studies featuring interactive image carousels, live platform links, and fullstack technology architectures.
-                </p>
-              </div>
-            </section>
-          </div>
-        </div>
-      </div>
-
-      {/* Projects Showcase Grid */}
-      <section className="max-w-7xl mx-auto px-4 py-10 sm:py-20">
-        <div className="text-center mb-16">
-          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
-            Production Case Studies
-          </h2>
-          <p className="text-gray-600 text-lg max-w-2xl mx-auto">
-            Explore our flagship platforms engineered for smart city governance and interactive edtech learning.
-          </p>
-        </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-2 gap-10">
-          {featuredProjects.map((project, index) => (
-            <ProjectCarouselCard key={index} project={project} />
-          ))}
-        </div>
-      </section>
-
-      {/* CTA */}
-      <div className="pb-20 bg-white px-4">
-        <section className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-center p-12 sm:p-20 max-w-6xl mt-12 mb-0 mx-auto px-6 rounded-3xl shadow-2xl shadow-blue-500/20">
-          <h2 className="text-3xl md:text-5xl font-extrabold mb-4">Ready to Build Your Solution?</h2>
-          <p className="text-lg md:text-xl opacity-95 max-w-2xl mx-auto mb-8">
-            Let&apos;s discuss how our software engineering, AI fine-tuning, and cloud architecture team can bring your product from concept to code.
-          </p>
-          <Link href={'/contact'}>
-            <button className="bg-white text-blue-600 px-8 py-4 rounded-full font-bold text-lg hover:bg-slate-100 hover:shadow-xl transform hover:scale-105 transition duration-300">
-              Get Technical Consultation
-            </button>
-          </Link>
-        </section>
-      </div>
-    </div>
-  );
+export const metadata = {
+  title: "Projects: platforms for cities, schools and shops",
+  description:
+    "CityWeaver, Write Here and GroLo: three web and mobile platforms Khaira Digital Solutions designed, built and runs, with their real screens and stacks.",
+  alternates: { canonical: "/projects" },
 };
 
-export default ProjectPage;
+const Arrow = () => (
+  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+    <path className="m-arrow__stem" d="M1 6h8" />
+    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+  </svg>
+);
+
+// Public links: Write Here has none, so it gets no link on this page.
+const LINKS = {
+  CityWeaver: "https://cityweaver.in/",
+  GroLo: "https://haat-store-omega.vercel.app/",
+};
+
+// What each product holds and what it runs on, read from its screens and lib/site.js.
+const BUILDS = {
+  CityWeaver: {
+    parts: "Issue reports, a city feed, a job board and community groups",
+    stack: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "GIS" },
+      { name: "Node.js", icon: "nodejs" },
+      { name: "PostgreSQL", icon: "postgres" },
+      { name: "Azure", icon: "azure" },
+    ],
+  },
+  "Write Here": {
+    parts: "Virtual classrooms, course admin, a shared whiteboard and career paths",
+    stack: [
+      { name: "React", icon: "react" },
+      { name: "WebSockets" },
+      { name: "Node.js", icon: "nodejs" },
+      { name: "Cloud hosting" },
+    ],
+  },
+  GroLo: {
+    parts: "A web store, a mobile app, a vendor portal and delivery riders",
+    stack: [
+      { name: "Next.js", icon: "nextjs" },
+      { name: "React Native", icon: "react" },
+      { name: "Node.js", icon: "nodejs" },
+      { name: "PostgreSQL", icon: "postgres" },
+    ],
+  },
+};
+
+export default function ProjectsPage() {
+  return (
+    <main id="top">
+      {/* HERO: film frame holding the projects illustration, the words in the inverse box at its lower left */}
+      <section className="hero hero--film" data-enter aria-labelledby="hero-h">
+        <div className="wrap">
+          <div className="hero-text hero__in">
+            <div className="hero__media hero__fill hero__media--art">
+              <img
+                src="/art/projects.webp"
+                width="1800"
+                height="1200"
+                alt="A desktop screen, a phone and a dark map panel standing on one pad, each showing a product's interface"
+                fetchPriority="high"
+                decoding="async"
+                data-source="client"
+                data-subject="product"
+              />
+              <div className="hero__over">
+                <div>
+                  <h1 id="hero-h">Platforms for cities, schools and shops</h1>
+                  <p className="hero__lead">
+                    CityWeaver, Write Here and GroLo: three web and mobile
+                    products we designed, built and still run.
+                  </p>
+                  <div className="btn-row">
+                    <a className="btn btn--primary" href={MAIN_ACTION.href}>
+                      {MAIN_ACTION.label}
+                      <Arrow />
+                    </a>
+                    <a className="btn btn--secondary" href="#products">
+                      See the products
+                    </a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* PRODUCTS: photo-chapters moment, one chapter per product on its first screen */}
+      <section
+        className="section"
+        id="products"
+        data-moment="photo-chapters"
+        aria-labelledby="products-h"
+      >
+        <div className="wrap mo-ph">
+          <div className="mo-ph__head">
+            <h2 id="products-h">Our products, one at a time</h2>
+            <p>We designed each one, wrote its code and keep it running in production.</p>
+          </div>
+          <ol className="mo-ph__list">
+            {PRODUCTS.map((p) => (
+              <li className="mo-ph__ch" key={p.name}>
+                <figure className="mo-ph__pic">
+                  <img
+                    src={p.screens[0].src}
+                    alt={p.screens[0].alt}
+                    width="1280"
+                    height="720"
+                    decoding="async"
+                    data-source="client"
+                    data-subject="product"
+                  />
+                </figure>
+                <h3>{p.title}</h3>
+                <p>{p.line}</p>
+              </li>
+            ))}
+          </ol>
+        </div>
+      </section>
+
+      {/* SCREENS: the other screens of each product in its carousel, with its public link */}
+      <section
+        className="section ground-surface"
+        id="screens"
+        style={{ "--hm": 2 }}
+        aria-labelledby="screens-h"
+      >
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="screens-h">
+              More screens. <span className="muted">From the products as they run today.</span>
+            </h2>
+          </div>
+          <div className="grid fill">
+            {PRODUCTS.map((p) => (
+              <article className="card card--row card--open span-4" key={p.name}>
+                <ProductCarousel name={p.name} screens={p.screens.slice(1)} />
+                <h3>{p.name}</h3>
+                {LINKS[p.name] ? (
+                  <p>
+                    <a className="link" href={LINKS[p.name]} rel="noopener">
+                      Visit {p.name}
+                    </a>
+                  </p>
+                ) : null}
+              </article>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* STACK: what each product runs on, the real tool marks beside each name */}
+      <section className="section" id="stack" style={{ "--hm": 2 }} aria-labelledby="stack-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="stack-h">The stack behind each product</h2>
+            <p>The same tools we use on client work, from the database to the app store.</p>
+          </div>
+          <ul className="stack fill">
+            {PRODUCTS.map((p) => (
+              <li className="stack__row grid" key={p.name}>
+                <h3 className="t-card span-3">{p.name}</h3>
+                <p className="span-4">{BUILDS[p.name].parts}.</p>
+                <ul className="stack__tools span-5 start-8" aria-label={`${p.name} stack`}>
+                  {BUILDS[p.name].stack.map((t) => (
+                    <li key={t.name}>
+                      {t.icon ? (
+                        <img
+                          src={`/assets/icons/${t.icon}.svg`}
+                          width="24"
+                          height="24"
+                          alt=""
+                          loading="lazy"
+                          decoding="async"
+                        />
+                      ) : null}
+                      {t.name}
+                    </li>
+                  ))}
+                </ul>
+              </li>
+            ))}
+          </ul>
+          <p className="stack__more">
+            {/* eslint-disable-next-line @next/next/no-html-link-for-pages -- a full load, so the kit scripts bind on the homepage */}
+            <a className="link" href="/#engineering">
+              See our engineering services
+            </a>
+          </p>
+        </div>
+      </section>
+    </main>
+  );
+}

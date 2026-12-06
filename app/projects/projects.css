@@ -1,0 +1,51 @@
+/* Projects page rules the design kit does not cover. */
+
+/* Hero: the illustration is drawn on white, so the film frame takes the page ground and hairline,
+   and the drawing sits whole on the frame's right, clear of the words' box at the lower left. */
+.hero--film .hero__media--art { background: var(--bg); border: 1px solid var(--line); }
+.hero--film .hero__media--art > img { object-fit: contain; object-position: right center; left: auto; width: 64%; }
+@media (max-width: 1023px) {
+  .hero--film .hero__media--art > img { width: 100%; height: 56%; object-position: center top; }
+}
+
+/* photo-chapters: product screens keep their top (the header and headline) in the wide stage. */
+#products .mo-ph__pic > img { object-position: center top; }
+
+/* Product screens in a carousel (the same component as the homepage, its rules repeated here). */
+.pc { --pc-h: 300px; display: grid; gap: var(--s-3); }
+.pc__view { position: relative; height: var(--pc-h); overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--bg); touch-action: pan-y; cursor: grab; }
+.pc__view:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pc__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 240ms ease, visibility 0s linear 240ms; }
+.pc__slide[data-on] { opacity: 1; visibility: visible; transition: opacity 240ms ease; }
+.pc__slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; user-select: none; }
+.pc__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.pc__btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; transition: background-color 160ms ease, transform 120ms ease; }
+.pc__btn:hover { background: var(--surface); }
+.pc__btn:active { transform: scale(0.96); }
+.pc__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pc__dots { display: flex; gap: 0; }
+.pc__dot { width: 32px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.pc__dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: background-color 160ms ease, width 160ms ease; }
+.pc__dot[aria-current="true"]::before { background: var(--accent); width: 20px; }
+@media (prefers-reduced-motion: reduce) { .pc__slide, .pc__slide[data-on] { transition: none; } }
+.pc { --pc-h: 360px; }
+@media (max-width: 1279px) { .pc { --pc-h: 280px; } }
+@media (max-width: 639px) { .pc { --pc-h: clamp(170px, 22svh, 220px); } .pc__slide img { object-position: left top; } }
+
+/* The stack: one row a product, the name, what it holds, then the real tool marks. */
+.stack { list-style: none; margin: 0; padding: 0; }
+.stack__row { padding-block: var(--s-6); border-bottom: 1px solid var(--line); align-items: start; }
+.stack__row:first-child { padding-top: 0; }
+.stack__row > p { margin: 0; }
+.stack__tools { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--s-3); }
+.stack__tools > li { display: inline-flex; align-items: center; gap: var(--s-2); min-height: 44px; padding: 0 var(--s-4); border: 1px solid var(--line); border-radius: var(--r-sm); font-size: var(--t-body); }
+.stack__tools img { width: 24px; height: 24px; object-fit: contain; }
+.stack__more { margin-top: var(--s-7); }
+
+/* Tablet, held upright: the three products stay side by side so #screens stays one screen. */
+@media (min-width: 640px) and (max-width: 1023px) {
+  #screens .grid { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  #screens .grid > .span-4 { grid-column: auto; }
+  #screens .pc { --pc-h: 360px; }
+  #screens .pc__slide img { object-position: left top; }
+}

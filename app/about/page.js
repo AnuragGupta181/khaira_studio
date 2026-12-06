@@ -1,241 +1,241 @@
-"use client"
+/* eslint-disable @next/next/no-img-element -- the design kit sizes and swaps plain <img> elements itself */
+/* eslint-disable @next/next/no-html-link-for-pages -- plain links on purpose: the kit scripts bind on page load, so every jump is a full load */
+/*
+  type: service (site-kind other), the About page on the homepage's system
+  deal: hero split (the About illustration on the right, one float card), moment picture-develops in #team,
+        rhythm surface-pairs (#tools on the surface ground), nav, close and footer shared from the layout
+  The photograph is a licensed stand-in from Wikimedia Commons; the illustration is drawn in code with anidoodle
+  (source: ../khaira-art/src/canvas-core/about.ts). Tool icons are the tools' own marks in public/assets/icons.
+*/
+import { AI_SERVICES, COMPANY, ENGINEERING_SERVICES, MAIN_ACTION, PRODUCTS, TOOLS } from "@/lib/site";
+import "./about.css";
 
-import React, { useEffect, useState } from 'react';
-import { Award, Users, Lightbulb, Code, Brain, Cloud, Star, Cpu, Server, Terminal, Smartphone, Search, Layers, Workflow, Bot } from 'lucide-react';
-import Image from 'next/image';
-
-const slides = [
-  {
-    title: "Fullstack Product Development",
-    description: "End-to-end web & SaaS application engineering built with Next.js, Node.js, and modern databases."
-  },
-  {
-    title: "LLM Fine-Tuning & AI Models",
-    description: "Domain-adapted AI model training, RAG knowledge retrieval, and autonomous AI agents."
-  },
-  {
-    title: "Web Scraping & Data Extraction",
-    description: "Distributed scraping clusters, proxy rotation, and automated anti-bot data extraction engines."
-  }
-];
-
-const services = [
-  {
-    image: "https://images.unsplash.com/photo-1555066931-4365d14bab8c?q=80&w=1280&auto=format&fit=crop",
-    title: "Fullstack Product Development",
-    description: "Building scalable web and enterprise SaaS applications with robust frontend and backend architectures.",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1620712943543-bcc4688e7485?q=80&w=1280&auto=format&fit=crop",
-    title: "LLM Model Fine-Tuning & AI",
-    description: "Customizing open-source LLMs (Llama, Mistral) with proprietary datasets and retrieval pipelines.",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?q=80&w=1280&auto=format&fit=crop",
-    title: "Web Scraping & Data Extraction",
-    description: "High-throughput data collection infrastructure with proxy rotation and headful browser automation.",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1512941937669-90a1b58e7e9c?q=80&w=1280&auto=format&fit=crop",
-    title: "Mobile App Development",
-    description: "Cross-platform iOS & Android mobile apps engineered for fluid 60fps performance.",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1517694712202-14dd9538aa97?q=80&w=1280&auto=format&fit=crop",
-    title: "Concept-to-Code (C-to-C)",
-    description: "Rapid prototyping transforming startup product concepts into launch-ready production software.",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1451187580459-43490279c0fa?q=80&w=1280&auto=format&fit=crop",
-    title: "Cloud Deployment & DevOps",
-    description: "Automated AWS/GCP cloud deployments, Docker containerization, Kubernetes, and CI/CD pipelines.",
-  },
-  {
-    image: "https://images.unsplash.com/photo-1518770660439-4636190af475?q=80&w=1280&auto=format&fit=crop",
-    title: "Embedded & Hardware Integration",
-    description: "IoT firmware development, microcontrollers (ESP32, ARM), and hardware-to-cloud communication.",
-  },
-];
-
-const AboutPage = () => {
-  const [isVisible, setIsVisible] = useState({});
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      (entries) => {
-        entries.forEach((entry) => {
-          if (entry.isIntersecting) {
-            setIsVisible(prev => ({ ...prev, [entry.target.id]: true }));
-          }
-        });
-      },
-      { threshold: 0.1, rootMargin: '50px' }
-    );
-
-    document.querySelectorAll('[id]').forEach((el) => {
-      observer.observe(el);
-    });
-
-    return () => observer.disconnect();
-  }, []);
-
-  const [currentSlide, setCurrentSlide] = useState(0);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setCurrentSlide((prev) => (prev + 1) % slides.length);
-    }, 4000);
-
-    return () => clearInterval(interval);
-  }, []);
-
-  const fadeInUp = (id) => 
-    `transform transition-all duration-1000 ease-out ${
-      isVisible[id] ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-    }`;
-
-  return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-slate-50 to-blue-50 text-gray-900 font-sans">
-      {/* About Hero Section */}
-      <section id="about-hero" className="py-24 px-6 text-center">
-        <h1 className="text-7xl font-extrabold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent">
-          About Us
-        </h1>
-        <p className="text-xl mt-4 max-w-3xl mx-auto text-gray-600">
-          We are a full-stack engineering studio specializing in modern web and mobile applications, AI model fine-tuning, cloud infrastructure, web scraping engines, and hardware-software integration.
-        </p>
-      </section>
-
-      {/* What We Do */}
-      <section id="services-about" className="py-20 bg-gradient-to-br from-blue-50/60 via-slate-50 to-indigo-50/60">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-1xl font-bold mb-10 text-gray-900"><span className='text-4xl'>What We Do</span></h2>
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
-            {[
-              { title: 'Fullstack Engineering', icon: <Code className="w-8 h-8" />, text: 'High-performance web applications and API microservices.' },
-              { title: 'AI & Model Fine-Tuning', icon: <Brain className="w-8 h-8" />, text: 'Custom LLM fine-tuning, RAG pipelines, and autonomous AI agents.' },
-              { title: 'Cloud & Embedded Integration', icon: <Cpu className="w-8 h-8" />, text: 'DevOps cloud deployment and IoT hardware-software telemetry.' }
-            ].map((service, i) => (
-              <div key={i} id={`services-${i}`} className={`bg-white rounded-xl p-6 shadow-md hover:shadow-lg transition ${fadeInUp('services-'+i)}`}>
-                <div className="text-blue-600 mb-4">{service.icon}</div>
-                <h3 className="text-xl font-semibold text-gray-800 mb-2">{service.title}</h3>
-                <p className="text-gray-600">{service.text}</p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* Services Cards Section */}
-      <section className="py-16 px-4 bg-white">
-        <div className="max-w-6xl mx-auto grid gap-16">
-          {services.map((service, index) => (
-            <div
-              key={index}
-              className="grid md:grid-cols-2 gap-10 items-center"
-            >
-              <div className="flex justify-center">
-                <img
-                  src={service.image}
-                  alt={service.title}
-                  className="rounded-2xl shadow-xl w-full max-w-[500px] h-64 object-cover"
-                />
-              </div>
-
-              <div className="text-center md:text-left max-w-md">
-                <h2 className="text-3xl font-bold text-blue-600 mb-4">
-                  {service.title}
-                </h2>
-                <p className="text-gray-700 text-lg leading-relaxed">{service.description}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* Our Mission */}
-      <section id="mission" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6 grid md:grid-cols-2 gap-12 items-center">
-          <img
-            src="https://images.unsplash.com/photo-1556761175-4b46a572b786?auto=format&fit=crop&w=800&q=60"
-            className="w-full rounded-2xl shadow-xl"
-            alt="Our Mission"
-          />
-          <div className={fadeInUp('mission')}>
-            <h2 className="text-4xl font-bold mb-4 text-gray-900">Our Mission</h2>
-            <p className="text-gray-600 text-lg leading-relaxed">
-              To empower founders and enterprises with robust, production-grade software solutions. From Concept-to-Code (C-to-C) execution to AI fine-tuning and embedded hardware integration, we build systems designed for scalability and reliability.
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section className="py-20 bg-gradient-to-br from-blue-50/60 via-slate-50 to-indigo-50/60 text-gray-800">
-        <div className="max-w-7xl mx-auto px-6 space-y-16">
-          <div>
-            <div className="bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-7 my-7 rounded-xl text-center shadow">
-              <h2 className="text-3xl sm:text-4xl font-bold">
-                Your end-to-end technology & engineering partner
-              </h2>
-            </div>
-
-            <h2 className="text-4xl font-bold mb-6 p-4 text-center">Engineering Domains</h2>
-            <div className="grid grid-cols-2 font-bold md:grid-cols-3 lg:grid-cols-4 gap-4 text-sm">
-              {[
-                "Fullstack Product",
-                "Frontend Engineering",
-                "Backend Architecture",
-                "Mobile App Dev",
-                "Web Scraping Engines",
-                "Concept to Code (C-to-C)",
-                "Enterprise ERP",
-                "Workflow Automation",
-                "Machine Learning",
-                "Model Fine-Tuning",
-                "Cloud DevOps",
-                "Embedded Systems",
-                "Hardware Integration",
-                "REST & GraphQL APIs",
-                "Microservices",
-                "Database Architecture",
-              ].map((service, index) => (
-                <span
-                  key={index}
-                  className="bg-white px-3 py-2.5 rounded-lg shadow text-center hover:bg-blue-50 transition border border-gray-100 text-gray-800"
-                >
-                  {service}
-                </span>
-              ))}
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* Why Choose Us */}
-      <section id="why-us" className="py-20 bg-white">
-        <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-10 text-gray-900">Why Choose Us</h2>
-          <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
-            {[
-              { label: "12+ Years Engineering", icon: <Star className="w-8 h-8" /> },
-              { label: "500+ Codebases Shipped", icon: <Award className="w-8 h-8" /> },
-              { label: "Rapid C-to-C Sprints", icon: <Lightbulb className="w-8 h-8" /> },
-              { label: "200+ Enterprise Clients", icon: <Users className="w-8 h-8" /> },
-            ].map((item, i) => (
-              <div
-                key={i}
-                id={`why-${i}`} 
-                className={`bg-gradient-to-br from-blue-600 to-indigo-600 text-white p-6 rounded-xl shadow-lg hover:scale-105 transform transition ${fadeInUp('why-' + i)}`}
-              >
-                <div className="mb-4">{item.icon}</div>
-                <h4 className="text-xl font-semibold">{item.label}</h4>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </div>
-  );
+export const metadata = {
+  title: "About us",
+  description:
+    "Khaira Digital Solutions is a remote team that builds AI and software end to end: fine-tuned Llama and Mistral models, RAG search, agents, and the apps and cloud around them.",
+  alternates: { canonical: "/about" },
 };
 
-export default AboutPage;
+const IMG = "/assets/img";
+
+const Arrow = () => (
+  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+    <path className="m-arrow__stem" d="M1 6h8" />
+    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+  </svg>
+);
+
+const Icon = ({ name }) => (
+  <img className="ic ic-28 rows__icon" src={`/icons/${name}.png`} width="28" height="28" alt="" loading="lazy" decoding="async" />
+);
+
+const WAYS = [
+  {
+    title: "Calls and shared boards",
+    line: "Video calls and one shared board; every decision is written down.",
+  },
+  {
+    title: "Scope agreed in writing",
+    line: "Users, data and the result first, then scope, stack and timeline.",
+  },
+  {
+    title: "Tested on your own data",
+    line: "The software and the model's answers are checked against your data.",
+  },
+  {
+    title: "Supported after launch",
+    line: "We ship to AWS, Azure or Google Cloud with CI/CD, then monitor it.",
+  },
+];
+
+export default function AboutPage() {
+  return (
+    <main id="top">
+      {/* HERO: split, the remote-team illustration on the right */}
+      <section className="hero hero--split" data-enter aria-labelledby="hero-h">
+        <div className="wrap">
+          <div className="hero-text grid hero__grid">
+            <div className="hero__text span-5">
+              <h1 id="hero-h">A remote team for AI and software products</h1>
+              <p className="hero__lead">
+                One team builds the model, the data pipeline, the interface and the
+                cloud it runs on. We also run {PRODUCTS.length} platforms of our own.
+              </p>
+              <div className="btn-row">
+                <a className="btn btn--primary" href={MAIN_ACTION.href}>
+                  {MAIN_ACTION.label}
+                  <Arrow />
+                </a>
+                <a className="btn btn--secondary" href="/projects">
+                  See our products
+                </a>
+              </div>
+            </div>
+            <div className="hero__media hero__media--art span-6 start-7">
+              <img
+                src="/art/about.webp"
+                width="1800"
+                height="1200"
+                alt="Three desks on separate pads, each linked by a blue line to one shared planning board"
+                fetchPriority="high"
+                decoding="async"
+                data-source="client"
+                data-subject="product"
+              />
+              <div className="ly-float">
+                <div className="ly-float__row">
+                  <span className="ly-live">In production</span>
+                  <span>{PRODUCTS.length} platforms</span>
+                </div>
+                <div className="ly-float__title">
+                  {PRODUCTS.map((p) => p.name).join(", ").replace(/, ([^,]*)$/, " and $1")}
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TEAM: how the remote team works, beside one photograph that develops (picture-develops) */}
+      <section className="section" id="team" style={{ "--hm": 2 }} aria-labelledby="team-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="team-h">
+              How the team works. <span className="muted">Remote, with one plan.</span>
+            </h2>
+          </div>
+          <div className="grid grid--top fill">
+            <ul className="rows span-6">
+              {WAYS.map((w) => (
+                <li key={w.title}>
+                  <span className="rows__name">{w.title}</span>
+                  <p>{w.line}</p>
+                </li>
+              ))}
+            </ul>
+            <figure className="develop span-6 start-7" data-moment="picture-develops">
+              <img
+                src={`${IMG}/photo-f200926909.webp`}
+                srcSet={`${IMG}/photo-f200926909-500.webp 500w, ${IMG}/photo-f200926909-960.webp 960w, ${IMG}/photo-f200926909.webp 1280w`}
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                width="1280"
+                height="853"
+                alt="A woman on a video call at her laptop, working from home with notes in hand"
+                loading="lazy"
+                decoding="async"
+                data-source="stand-in"
+                data-subject="stand-in"
+              />
+            </figure>
+          </div>
+        </div>
+      </section>
+
+      {/* SERVICES: the two lists by name, with their icons */}
+      <section className="section" id="services" style={{ "--hm": 2 }} aria-labelledby="services-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="services-h">
+              Services we build. <span className="muted">From the model to the app around it.</span>
+            </h2>
+          </div>
+          <div className="grid grid--top fill">
+            <div className="span-6 svc-lists">
+            <div className="stack-4">
+              <h3 className="t-card">AI services</h3>
+              <ul className="names">
+                {AI_SERVICES.map((s) => (
+                  <li key={s.name}>
+                    <Icon name={s.icon} />
+                    {s.name}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                <a className="link" href="/#ai">
+                  See the AI services
+                </a>
+              </p>
+            </div>
+            <div className="stack-4">
+              <h3 className="t-card">Software engineering</h3>
+              <ul className="names">
+                {ENGINEERING_SERVICES.map((s) => (
+                  <li key={s.name}>
+                    <Icon name={s.icon} />
+                    {s.name}
+                  </li>
+                ))}
+              </ul>
+              <p>
+                <a className="link" href="/#engineering">
+                  See the engineering services
+                </a>
+              </p>
+            </div>
+            </div>
+            <div className="frame frame--photo frame--fill span-6 start-7">
+              <img
+                className="frame__img"
+                src={`${IMG}/photo-f102159114.webp`}
+                srcSet={`${IMG}/photo-f102159114-500.webp 500w, ${IMG}/photo-f102159114-960.webp 960w, ${IMG}/photo-f102159114.webp 1280w`}
+                sizes="(max-width: 1023px) 100vw, 50vw"
+                width="1280"
+                height="853"
+                alt="A laptop on a desk with code open in an editor"
+                loading="lazy"
+                decoding="async"
+                data-source="stand-in"
+                data-subject="stand-in"
+              />
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* TOOLS: the real tools by their own marks, then the company facts */}
+      <section className="section ground-surface" id="tools" style={{ "--hm": 2 }} aria-labelledby="tools-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="tools-h">Tools we build with</h2>
+            <p>Open-source models where they fit, the web stack we know well, and the cloud you already run.</p>
+          </div>
+          <div className="frame toolframe">
+          <ul className="toolgrid">
+            {TOOLS.map((t) => (
+              <li key={t.id}>
+                <img
+                  className={t.land ? "toolgrid__ic toolgrid__ic--land" : "toolgrid__ic"}
+                  src={`/assets/icons/${t.id}.svg`}
+                  width={t.w}
+                  height={t.h}
+                  alt=""
+                  loading="lazy"
+                  decoding="async"
+                />
+                <span className="toolgrid__name">{t.name}</span>
+                <span className="toolgrid__role">{t.role}</span>
+              </li>
+            ))}
+          </ul>
+          </div>
+          <dl className="facts grid">
+            <div className="span-4">
+              <dt>Company</dt>
+              <dd>{COMPANY.legalName}</dd>
+            </div>
+            <div className="span-4">
+              <dt>Team</dt>
+              <dd>Remote, working with clients anywhere</dd>
+            </div>
+            <div className="span-4">
+              <dt>Products</dt>
+              <dd>{PRODUCTS.map((p) => p.name).join(", ")}</dd>
+            </div>
+          </dl>
+        </div>
+      </section>
+    </main>
+  );
+}

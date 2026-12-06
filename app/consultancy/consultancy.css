@@ -1,0 +1,17 @@
+/* Consultancy page rules the design kit does not cover. */
+
+/* The illustration sits on the page's own white, whole in its frame. */
+.frame--art { background: var(--bg); border: 1px solid var(--line); }
+#areas .frame--art .frame__img { object-fit: contain; }
+
+/* Service icons before each area name. */
+#areas .rows__name { display: flex; align-items: center; gap: var(--s-3); }
+#areas .rows__icon { flex: none; }
+
+/* The tools under the statement: each real mark beside its name, on the grid's columns. */
+.tools { list-style: none; margin: var(--s-8) 0 0; padding: 0; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: var(--s-6) var(--s-5); }
+.tools > li { display: flex; align-items: center; gap: var(--s-3); font-weight: 500; }
+.tools__ic { height: 32px; width: auto; flex: none; }
+.tools__ic--land { height: 22px; }
+@media (max-width: 1023px) { .tools { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+@media (max-width: 639px) { .tools { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s-4) var(--s-3); margin-top: var(--s-7); } }

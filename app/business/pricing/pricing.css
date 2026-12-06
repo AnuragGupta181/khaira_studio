@@ -1,0 +1,10 @@
+/* Pricing page rules the design kit does not cover. */
+
+/* The price line closes each package's text, at the weight of a label. */
+#packages .price { font-weight: 500; }
+
+/* Schibsted sets wide: the film hero's h1 takes the kit's column step and a wider measure, so a long
+   headline stays on three lines. */
+.hero--film { --ly-h1: var(--ly-h1-col); }
+.hero--film .hero__over h1 { max-width: 18ch; }
+@media (max-width: 639px) { .hero--film .hero__over h1 { font-size: 34px; } }

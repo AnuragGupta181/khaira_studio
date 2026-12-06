@@ -1,154 +1,302 @@
-"use client";
+/* eslint-disable @next/next/no-img-element -- the design kit sizes and swaps plain <img> elements itself */
+/*
+  type: service (site-kind other), the Contact page on the homepage's system
+  deal: hero film (a still photograph in the cinema frame, no film and so no play control),
+        moment pinned-chapters in #steps, rhythm surface-pairs (#questions on the surface ground),
+        nav, close and footer shared from the layout
+  Photographs are licensed stand-ins from Wikimedia Commons; the illustrations are drawn in code with
+  anidoodle (source: ../khaira-art). The form is the kit's form recipe, run by system.js.
+*/
+import { COMPANY, FAQ, MAIN_ACTION, PRODUCTS } from "@/lib/site";
+import "./contact.css";
 
-import React, { useState } from "react";
-import { Mail, MapPin, Send } from "lucide-react";
+export const metadata = {
+  title: "Contact Khaira Digital Solutions",
+  description:
+    "Send Khaira Digital Solutions a brief for an AI model, an app or a cloud project. We work remotely with teams anywhere and reply by email with questions or a first plan.",
+  alternates: { canonical: "/contact" },
+};
 
-const ContactPage = () => {
-  const [submitted, setSubmitted] = useState(false);
+const IMG = "/assets/img";
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    const formData = new FormData(e.target);
-    const name = formData.get("name") || "";
-    const email = formData.get("email") || "";
-    const subject = formData.get("subject") || "New Project Inquiry";
-    const message = formData.get("message") || "";
+const srcSet = (id) =>
+  `${IMG}/${id}-500.webp 500w, ${IMG}/${id}-960.webp 960w, ${IMG}/${id}.webp 1280w`;
 
-    const mailtoUrl = `mailto:info@khairadigital.com?subject=${encodeURIComponent(
-      subject
-    )}&body=${encodeURIComponent(
-      `From: ${name} <${email}>\nSubject: ${subject}\n\nMessage:\n${message}`
-    )}`;
+const Arrow = () => (
+  <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
+    <path className="m-arrow__stem" d="M1 6h8" />
+    <path className="m-arrow__head" d="M4.5 2.5 8 6l-3.5 3.5" />
+  </svg>
+);
 
-    window.location.href = mailtoUrl;
-    setSubmitted(true);
-    setTimeout(() => setSubmitted(false), 6000);
-  };
+// What happens after the form is sent, from the company's own process.
+const STEPS = [
+  {
+    title: "Email reply with questions or a plan",
+    line: "We read the brief and write back with questions or a first plan. A video call follows if it helps.",
+    img: "photo-f200926909",
+    alt: "A woman on a video call at her laptop, working from home with notes in hand",
+  },
+  {
+    title: "Scope and timeline in a written plan",
+    line: "Users, data and the result you need first, then scope, stack and timeline, before any code.",
+    img: "photo-f36476412",
+    alt: "A person pinning notes to a planning board during a workshop",
+  },
+  {
+    title: "A clickable prototype, then the software",
+    line: "A clickable prototype first, then the production code: interface, APIs, models and data pipelines.",
+    img: "photo-f62049414",
+    alt: "Lines of colour-highlighted source code on a monitor",
+  },
+];
 
+// The FAQ minus the "how do we start" answer: on this page the form itself answers it.
+const QUESTIONS = FAQ.filter((f) => f.q.startsWith("How do we start") === false);
+
+export default function ContactPage() {
   return (
-    <div className="min-h-screen bg-gradient-to-br from-white via-slate-50 to-blue-50 text-gray-900 font-sans pt-24 pb-20 px-4 sm:px-6 lg:px-8">
-      {/* Hero Section */}
-      <section className="text-center max-w-3xl mx-auto mb-16">
-        <span className="inline-block px-4 py-1.5 bg-blue-50 border border-blue-200 text-blue-600 font-semibold text-xs rounded-full mb-4 uppercase tracking-wider">
-          Get In Touch
-        </span>
-        <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent mb-4">
-          Contact Us
-        </h1>
-        <p className="text-gray-600 text-base sm:text-lg leading-relaxed">
-          Have a software engineering, AI model fine-tuning, or cloud architecture inquiry? Let&apos;s collaborate! Reach out to us directly or send a message below.
-        </p>
-      </section>
-
-      {/* Main Grid */}
-      <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-        {/* Contact Form Card */}
-        <div className="lg:col-span-7 bg-white rounded-3xl p-8 sm:p-10 shadow-xl border border-gray-100 relative overflow-hidden">
-          <h2 className="text-2xl font-bold text-gray-900 mb-2">Send Us a Message</h2>
-          <p className="text-gray-500 text-sm mb-8">Fill out the form below and our technical engineering leads will get back to you within 24 hours.</p>
-
-          {submitted ? (
-            <div className="bg-emerald-50 border border-emerald-200 text-emerald-700 p-6 rounded-2xl text-center space-y-2">
-              <h3 className="text-lg font-bold">Opening Email Client...</h3>
-              <p className="text-sm">Your message details have been formatted for info@khairadigital.com. Thank you for reaching out!</p>
-            </div>
-          ) : (
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
+    <main id="top">
+      {/* HERO: cinema frame holding one still photograph, the words in a solid box at its lower left */}
+      <section className="hero hero--film" data-enter aria-labelledby="hero-h">
+        <div className="wrap">
+          <div className="hero-text hero__in">
+            <div className="hero__media hero__fill">
+              <img
+                src={`${IMG}/photo-f102159114.webp`}
+                srcSet={srcSet("photo-f102159114")}
+                sizes="(max-width: 639px) 300vw, (max-width: 1023px) 170vw, 1280px"
+                width="1280"
+                height="853"
+                alt="A laptop on a desk with code open in an editor"
+                style={{ "--ly-pos": "50% 40%", "--ly-pos-phone": "78% 50%" }}
+                fetchPriority="high"
+                decoding="async"
+                data-source="stand-in"
+                data-subject="stand-in"
+              />
+              <div className="hero__over">
                 <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wider">Your Name</label>
-                  <input
-                    type="text"
-                    name="name"
-                    required
-                    placeholder="John Doe"
-                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
-                  />
-                </div>
-                <div>
-                  <label className="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wider">Your Email</label>
-                  <input
-                    type="email"
-                    name="email"
-                    required
-                    placeholder="john@example.com"
-                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
-                  />
+                  <h1 id="hero-h">Contact our remote AI and software team</h1>
+                  <p className="hero__lead">
+                    Send one brief about your model, app or cloud project. The team
+                    behind {PRODUCTS.length} platforms of its own replies by email.
+                  </p>
+                  <div className="btn-row">
+                    <a className="btn btn--primary" href="#proposal">
+                      {MAIN_ACTION.label}
+                      <Arrow />
+                    </a>
+                    <a className="btn btn--secondary" href="#steps">
+                      See the next steps
+                    </a>
+                  </div>
                 </div>
               </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wider">Project Subject</label>
-                <input
-                  type="text"
-                  name="subject"
-                  required
-                  placeholder="Fullstack Web App / LLM Fine-Tuning / Cloud DevOps"
-                  className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-gray-700 mb-1.5 uppercase tracking-wider">Your Message</label>
-                <textarea
-                  name="message"
-                  rows={4}
-                  required
-                  placeholder="Tell us about your technical project requirements..."
-                  className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm resize-none"
-                ></textarea>
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-4 rounded-xl shadow-lg hover:shadow-blue-500/25 hover:scale-[1.01] active:scale-[0.99] transition-all flex items-center justify-center gap-2 text-sm"
-              >
-                <Send className="w-4 h-4" /> Send Message
-              </button>
-            </form>
-          )}
-
-        </div>
-
-        {/* Direct Contact Cards Column */}
-        <div className="lg:col-span-5 space-y-5">
-          <h2 className="text-2xl font-bold text-gray-900 mb-6">Reach Us Directly</h2>
-
-          {/* Email Card */}
-          <a
-            href="mailto:info@khairadigital.com"
-            className="flex items-center gap-4 bg-white p-5 rounded-2xl border border-gray-100 shadow-md hover:shadow-xl hover:border-blue-200 transition-all group"
-          >
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 group-hover:bg-gradient-to-br group-hover:from-blue-600 group-hover:to-indigo-600 group-hover:text-white transition-all shrink-0">
-              <Mail className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Official Email</p>
-              <p className="text-base font-bold text-gray-900 group-hover:text-blue-600 transition-colors">
-                info@khairadigital.com
-              </p>
-            </div>
-          </a>
-
-          {/* Office Address Card */}
-          <div className="flex items-start gap-4 bg-white p-5 rounded-2xl border border-gray-100 shadow-md">
-            <div className="w-12 h-12 rounded-xl bg-blue-50 border border-blue-100 flex items-center justify-center text-blue-600 shrink-0 mt-0.5">
-              <MapPin className="w-6 h-6" />
-            </div>
-            <div>
-              <p className="text-xs font-semibold uppercase tracking-wider text-gray-400">Registered Office</p>
-              <p className="text-sm font-semibold text-gray-900 mt-0.5 leading-relaxed">
-                Khaira Digital Solutions Private Limited
-              </p>
-              <p className="text-xs text-gray-500 mt-1 leading-relaxed">
-                Prateek Laurel, Sector 120, Noida, Uttar Pradesh – 201301, India
-              </p>
             </div>
           </div>
         </div>
-      </div>
-    </div>
-  );
-};
+      </section>
 
-export default ContactPage;
+      {/* PROPOSAL: the enquiry form, the homepage's recipe */}
+      <section className="section" id="proposal" style={{ "--hm": 2 }} aria-labelledby="proposal-h">
+        <div className="wrap">
+          <div className="grid grid--top fill">
+            <div className="span-5 stack-4">
+              <h2 id="proposal-h">Send us your project brief</h2>
+              <p>
+                Describe the problem, the data you have and when you need it. We
+                work remotely with teams anywhere and reply by email with
+                questions or a first plan.
+              </p>
+              <p className="contact-line">
+                <img className="ic ic-24" src="/icons/email.png" width="24" height="24" alt="" />
+                <a className="link" href={`mailto:${COMPANY.email}`}>
+                  {COMPANY.email}
+                </a>
+              </p>
+              <img
+                className="art"
+                src="/art/contact.webp"
+                width="1800"
+                height="1200"
+                alt="A letterbox with an envelope going into its slot and its blue flag raised"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="card span-6 start-7">
+              <form
+                className="form"
+                action={`mailto:${COMPANY.email}`}
+                method="post"
+                encType="text/plain"
+                data-endpoint=""
+                noValidate
+              >
+                <div className="field">
+                  <label htmlFor="f-name">Name</label>
+                  <input
+                    id="f-name"
+                    name="name"
+                    type="text"
+                    autoComplete="name"
+                    required
+                    aria-describedby="f-name-err"
+                  />
+                  <p className="field__error" id="f-name-err" hidden>
+                    Write your name.
+                  </p>
+                </div>
+                <div className="field">
+                  <label htmlFor="f-email">Work email</label>
+                  <input
+                    id="f-email"
+                    name="email"
+                    type="email"
+                    autoComplete="email"
+                    inputMode="email"
+                    required
+                    aria-describedby="f-email-err"
+                  />
+                  <p className="field__error" id="f-email-err" hidden>
+                    Write an email address with an @, like name@company.com.
+                  </p>
+                </div>
+                <div className="field">
+                  <label htmlFor="f-company">Company</label>
+                  <input
+                    id="f-company"
+                    name="company"
+                    type="text"
+                    autoComplete="organization"
+                    aria-describedby="f-company-err"
+                  />
+                  <p className="field__error" id="f-company-err" hidden>
+                    Write your company name.
+                  </p>
+                </div>
+                <div className="field">
+                  <label htmlFor="f-service">Service</label>
+                  <select
+                    id="f-service"
+                    name="service"
+                    required
+                    aria-describedby="f-service-err"
+                    defaultValue=""
+                  >
+                    <option value="" disabled>
+                      Choose one
+                    </option>
+                    <option>AI services</option>
+                    <option>Software engineering</option>
+                    <option>CityWeaver or Write Here</option>
+                    <option>Not sure yet</option>
+                  </select>
+                  <p className="field__error" id="f-service-err" hidden>
+                    Choose the service closest to your project.
+                  </p>
+                </div>
+                <div className="field field--full">
+                  <label htmlFor="f-brief">Project details</label>
+                  <textarea
+                    id="f-brief"
+                    name="details"
+                    required
+                    aria-describedby="f-brief-err"
+                  ></textarea>
+                  <p className="field__error" id="f-brief-err" hidden>
+                    Write a few lines about the project.
+                  </p>
+                </div>
+                <div className="btn-row">
+                  <button className="btn btn--primary" type="submit">
+                    {MAIN_ACTION.label}
+                  </button>
+                </div>
+                <p className="form__status" role="status" data-form-status></p>
+              </form>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      {/* STEPS: pinned-chapters moment, what happens after the form is sent */}
+      <section
+        className="section"
+        id="steps"
+        style={{ "--h": 2 }}
+        data-moment="pinned-chapters"
+        aria-labelledby="steps-h"
+      >
+        <div className="wrap mo-pc__grid">
+          <div className="mo-pc__text">
+            <h2 id="steps-h">What happens after you send it</h2>
+            <ol className="mo-pc__steps">
+              {STEPS.map((s) => (
+                <li className="mo-pc__step" key={s.title}>
+                  <h3>{s.title}</h3>
+                  <p>{s.line}</p>
+                  <figure className="mo-pc__visual">
+                    <img
+                      src={`${IMG}/${s.img}.webp`}
+                      srcSet={srcSet(s.img)}
+                      sizes="(max-width: 639px) 100vw, 50vw"
+                      width="1280"
+                      height="853"
+                      alt={s.alt}
+                      loading="lazy"
+                      decoding="async"
+                      data-source="stand-in"
+                      data-subject="stand-in"
+                    />
+                  </figure>
+                </li>
+              ))}
+            </ol>
+            <p>
+              <a className="link" href="#proposal">
+                Send your brief
+              </a>
+            </p>
+          </div>
+          <div className="mo-pc__visuals frame"></div>
+        </div>
+      </section>
+
+      {/* QUESTIONS: split, every answer open, on the surface ground */}
+      <section
+        className="section ground-surface"
+        id="questions"
+        style={{ "--hm": 2 }}
+        aria-labelledby="faq-h"
+      >
+        <div className="wrap">
+          <div className="grid grid--top fill">
+            <div className="span-5 stack-4">
+              <h2 id="faq-h">Questions before you write</h2>
+              <p className="muted">What companies ask before they start a project with us.</p>
+              <img
+                className="art"
+                src="/art/questions.webp"
+                width="1600"
+                height="1200"
+                alt="Two speech panels, a question at the back and a blue answer in front"
+                loading="lazy"
+                decoding="async"
+              />
+            </div>
+            <div className="faq span-6 start-7">
+              {QUESTIONS.map((f) => (
+                <div className="faq__item" key={f.q}>
+                  <h3>{f.q}</h3>
+                  <p>{f.a}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}

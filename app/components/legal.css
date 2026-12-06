@@ -1,0 +1,135 @@
+/* Legal and support pages (LegalPageLayout): a calm document page on the design kit.
+   Kit tokens only (type, spacing, --ink, --muted, --line, --action); no boxes, shadows or colour fills. */
+
+.legal {
+  padding-top: calc(var(--nav) + var(--s-9));
+  /* --bar: the phone action bar is fixed at the foot, so the last lines stay readable above it */
+  padding-bottom: calc(var(--s-10) + var(--bar));
+}
+
+/* ---- header: h1, one lead line, the date */
+.legal__head {
+  padding-bottom: var(--s-8);
+  border-bottom: 1px solid var(--line);
+}
+.legal__head > * { max-width: 62ch; }
+.legal__head h1 { overflow-wrap: break-word; }
+.legal__lead {
+  margin-top: var(--s-5);
+  font-size: var(--t-lead);
+  line-height: 1.5;
+  color: var(--ink);
+}
+.legal__meta {
+  margin-top: var(--s-5);
+  font-size: var(--t-label);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+}
+
+/* ---- body: contents list, then the document */
+.legal__body {
+  display: grid;
+  gap: var(--s-8);
+  padding-top: var(--s-8);
+}
+
+.legal__toc-label {
+  font-size: var(--t-label);
+  font-weight: 500;
+  line-height: 1.4;
+  color: var(--muted);
+  margin-bottom: var(--s-3);
+}
+.legal__toc ol { list-style: none; margin: 0; padding: 0; border-top: 1px solid var(--line); }
+.legal__toc li { border-bottom: 1px solid var(--line); }
+.legal__toc a {
+  display: flex;
+  align-items: center;
+  min-height: 44px;
+  padding-block: var(--s-2);
+  font-size: var(--t-body);
+  line-height: 1.4;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+  transition: color var(--dur) var(--ease);
+}
+.legal__toc a:hover { color: var(--action); }
+
+/* ---- the document: 16px text at 62 characters a line */
+.legal__doc { max-width: 62ch; min-width: 0; }
+.legal__doc > section { scroll-margin-top: calc(var(--nav) + var(--s-5)); }
+.legal__doc > section + section {
+  margin-top: var(--s-7);
+  padding-top: var(--s-7);
+  border-top: 1px solid var(--line);
+}
+.legal__doc h2 {
+  font-size: var(--t-h3);
+  line-height: 1.25;
+  margin-bottom: var(--s-4);
+}
+
+.legal__text {
+  font-size: var(--t-body);
+  line-height: 1.7;
+  color: var(--ink);
+  overflow-wrap: break-word;
+}
+.legal__text > * + * { margin-top: var(--s-4); }
+.legal__text p, .legal__text li { max-width: 62ch; }
+.legal__text ul, .legal__text ol { padding-left: var(--s-5); }
+.legal__text ul { list-style: disc; }
+.legal__text ol { list-style: decimal; }
+.legal__text li + li { margin-top: var(--s-2); }
+.legal__text li::marker { color: var(--muted); }
+.legal__text strong { font-weight: 600; }
+.legal__text address { font-style: normal; }
+
+/* Links in the text: the kit's running-text link (a resting line at 45%, the ink line draws on hover).
+   motion.css covers links inside <p>; this covers list items and the contact block the same way. */
+.legal__text a {
+  color: var(--ink);
+  font-weight: 500;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: color-mix(in oklab, currentColor 45%, transparent);
+  text-underline-offset: 4px;
+  text-decoration-thickness: 1px;
+}
+.legal__text a:hover { text-decoration-color: currentColor; }
+html:not([data-motion="off"]) .legal__text a { text-decoration: none; }
+html:not([data-motion="off"]) .legal__text :is(li, address) a {
+  --m-rest: color-mix(in oklab, currentColor 45%, transparent);
+  background-image: linear-gradient(currentColor, currentColor), linear-gradient(var(--m-rest), var(--m-rest));
+  background-repeat: no-repeat;
+  background-size: 0% 1px, 100% 1px;
+  background-position: right 0 bottom 0, 0 100%;
+  padding-bottom: 2px;
+  transition: background-size var(--m-out, 180ms) var(--m-ease, ease);
+}
+html:not([data-motion="off"]) .legal__text :is(li, address) a:is(:hover, :focus-visible) {
+  background-size: 100% 1px, 100% 1px;
+  background-position: left 0 bottom 0, 0 100%;
+}
+
+/* ---- phones */
+@media (max-width: 639px) {
+  .legal { padding-top: calc(var(--nav) + var(--s-7)); padding-bottom: var(--s-9); }
+  .legal__head { padding-bottom: var(--s-7); }
+  .legal__body { gap: var(--s-7); padding-top: var(--s-7); }
+  .legal__doc > section + section { margin-top: var(--s-6); padding-top: var(--s-6); }
+}
+
+/* ---- wide screens: the contents list as a left column, in the flow (not sticky) */
+@media (min-width: 1024px) {
+  .legal__body {
+    grid-template-columns: repeat(12, minmax(0, 1fr));
+    column-gap: var(--gutter);
+    align-items: start;
+  }
+  .legal__toc { grid-column: 1 / span 3; }
+  .legal__doc { grid-column: 5 / span 8; }
+  .legal__toc a { min-height: 40px; }
+}

@@ -1,94 +1,240 @@
 {
- "start": "2026-12-06T17:09:50.489Z",
- "round": 2,
+ "start": "2026-12-06T20:02:06.781Z",
+ "round": 3,
  "idle": 0,
  "errors": 0,
- "status": "pass",
+ "status": "open",
  "history": [
   {
-   "at": "2026-12-06T17:12:20.368Z",
+   "at": "2026-12-06T20:03:45.880Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 6,
+   "fails": 8,
    "round": 1,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-06T17:15:16.731Z",
+   "at": "2026-12-06T20:05:44.793Z",
    "mode": "manual",
    "status": "fail",
-   "fails": 1,
+   "fails": 9,
    "round": 2,
    "reused": false,
    "stopHookActive": false
   },
   {
-   "at": "2026-12-06T17:15:24.346Z",
+   "at": "2026-12-06T20:15:03.415Z",
    "mode": "manual",
-   "status": "pass",
-   "fails": 0,
-   "round": 2,
-   "reused": true,
+   "status": "open",
+   "fails": 12,
+   "round": 3,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:16:36.571Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:17:27.252Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:18:53.782Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:21:28.036Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:27:27.564Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:29:39.044Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:30:13.638Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:31:42.016Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:31:46.282Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T20:32:44.228Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
    "stopHookActive": false
   }
  ],
  "max": 3,
  "marker": {
   "page": null,
-  "url": "http://localhost:3000/",
+  "url": "http://localhost:3000/about",
   "root": null,
   "kind": "service",
   "category": "AI and software engineering services",
   "primary": "Request a proposal",
   "rounds": 3,
-  "start": "2026-12-06T17:09:50.489Z",
+  "start": "2026-12-06T20:02:06.781Z",
   "by": "gate.mjs --start"
  },
  "manual": true,
- "roundKey": "d8ef5eb43c177fe7:571ff953",
+ "roundKey": "2cfca9c7373d9d92:f8c71029",
  "roundFree": false,
  "idleFree": false,
  "blockKey": null,
- "fp": "d8ef5eb43c177fe7",
- "page": "http://localhost:3000/",
+ "fp": "2cfca9c7373d9d92",
+ "page": "http://localhost:3000/about",
  "found": {
   "fails": [
    {
-    "check": "copy-fact",
-    "where": "h1#hero-h \"AI and software, built for real users.\"",
-    "msg": "the first screen holds no number, price, date, place, platform or genre",
-    "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"Khaira Digital Solutions Private Limited\"",
+    "msg": "nav link wraps to a second line",
+    "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
     "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency",
     "ids": [
-     "copy-fact"
+     "nav"
     ],
     "wheres": [
-     "h1#hero-h \"AI and software, built for real users.\""
+     "header.nav > div.wrap.nav__bar > a.nav__logo \"Khaira Digital Solutions Private Limited\""
     ]
    },
    {
-    "check": "copy-headings",
-    "where": "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\"",
-    "msg": "\"CityWeaver civic platform\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Write Here e-learning pl\", \"Which AI models do you w\", \"Can you start from an id\", \"Do you work remotely?\", ...)",
-    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "check": "no-visual",
+    "where": "section#tools \"Tools we build with\"",
+    "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "no-visual"
+    ],
+    "wheres": [
+     "section#tools \"Tools we build with\""
+    ]
+   },
+   {
+    "check": "section-height",
+    "where": "section#team \"How the team works. Remote, with one pla\"",
+    "msg": "the section's content does not fit it: its lowest content ends 834px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+    "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
     "widths": [
      1440
     ],
     "from": "consistency",
     "ids": [
-     "copy-headings"
+     "section-height"
     ],
     "wheres": [
-     "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\""
+     "section#team \"How the team works. Remote, with one pla\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.grid.grid--top > div.span-6.svc-lists > div.stack-4:nth-of-type(2) > p \"See the engineering services\"",
+    "msg": "1 text block starts on a left line at x 406, 326px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.grid.grid--top > div.span-6.svc-lists > div.stack-4:nth-of-type(2) > p \"See the engineering services\""
+    ]
+   },
+   {
+    "check": "container-edges",
+    "where": "div.frame.toolframe > ul.toolgrid > li:nth-of-type(1) > span.toolgrid__name \"Python\"",
+    "msg": "4 text blocks start on a left line at x 129, 49px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"ML pipelines\", \"PostgreSQL\", \"Databases\") (SR-6)",
+    "fix": "start the text on the container's left, or on the one split line every split shares",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "container-edges"
+    ],
+    "wheres": [
+     "div.frame.toolframe > ul.toolgrid > li:nth-of-type(1) > span.toolgrid__name \"Python\""
+    ]
+   },
+   {
+    "check": "row-lines",
+    "where": "section#tools > div.wrap > div.frame.toolframe > ul.toolgrid \"PythonML pipelinesLlamaOpen-source LLMMi\"",
+    "msg": "a row of 6 items: its first item starts at 129px, the container's left line at 80px; its last item ends at 1311px, the container's right line at 1360px (2px either way) (SR-7)",
+    "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "row-lines"
+    ],
+    "wheres": [
+     "section#tools > div.wrap > div.frame.toolframe > ul.toolgrid \"PythonML pipelinesLlamaOpen-source LLMMi\""
     ]
    },
    {
     "check": "contrast",
-    "where": "div.grid.fill > article.card.card--row:nth-of-type(1) > p:nth-of-type(3) > a.link \"Visit CityWeaver\"",
+    "where": "div.span-6.svc-lists > div.stack-4:nth-of-type(2) > p > a.link \"See the engineering services\"",
     "msg": "body text over a effect reads at 1.1:1 at its worst tenth (needs 4.5:1), on a busy ground",
     "fix": "put the text on a calm part of the picture, or on a solid panel",
     "widths": [
@@ -99,15 +245,95 @@
      "contrast"
     ],
     "wheres": [
-     "div.grid.fill > article.card.card--row:nth-of-type(1) > p:nth-of-type(3) > a.link \"Visit CityWeaver\""
+     "div.span-6.svc-lists > div.stack-4:nth-of-type(2) > p > a.link \"See the engineering services\""
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "main#top > section.hero.hero--split / section#team",
+    "msg": "118px between these sections, -77% against the median 524px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "main#top > section.hero.hero--split / section#team"
+    ]
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#tools / footer#contact",
+    "msg": "883px between these sections (never on one screen), +69% against the median 524px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "section-gaps"
+    ],
+    "wheres": [
+     "section#tools / footer#contact"
+    ]
+   },
+   {
+    "check": "photo-upscale",
+    "where": "div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img \"img: A laptop on a desk with code open i\"",
+    "msg": "photo-f102159114-500.webp: 390x259 shown at 342x382, blown up 1.48x",
+    "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+    "widths": [
+     390
+    ],
+    "from": "consistency",
+    "ids": [
+     "photo-upscale"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img \"img: A laptop on a desk with code open i\""
+    ]
+   },
+   {
+    "check": "collide",
+    "where": "section#services > div.wrap > div.grid.grid--top > div.frame.frame--photo",
+    "msg": "the words \"Tools we build with\" and the card div.grid.grid--top > div.frame.frame--photo of another section lie in one place: the card runs out of its section, which is shorter than what it holds",
+    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "widths": [
+     320
+    ],
+    "from": "consistency",
+    "ids": [
+     "collide"
+    ],
+    "wheres": [
+     "section#services > div.wrap > div.grid.grid--top > div.frame.frame--photo"
+    ]
+   },
+   {
+    "check": "sparse",
+    "where": "#tools section.section.ground-surface \"Tools we build withOpen-source m\"",
+    "msg": "its content fills 48% of its screen; merge it or give it its visual (0.55 is the aim)",
+    "fix": "fill the section or make it a screen shorter",
+    "widths": [
+     390
+    ],
+    "from": "layout",
+    "ids": [
+     "sparse"
+    ],
+    "wheres": [
+     "#tools section.section.ground-surface \"Tools we build withOpen-source m\""
     ]
    }
   ],
   "warns": [
    {
     "check": "scroll-reveal",
-    "where": "section#approach > div.wrap > p.mo-wh__text \"A model is one part of a product. We bui\"",
-    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "where": "section#team > div.wrap > div.grid.grid--top > figure.develop.span-6",
+    "msg": "starts an animation (1.6 s) the moment it is scrolled into view (an IntersectionObserver) on img (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
     "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
     "widths": [
      1440,
@@ -116,42 +342,19 @@
     "from": "consistency"
    },
    {
-    "check": "scroll-reveal",
-    "where": "section#process \"Our project process, from concept to cod\"",
-    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
-    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "check": "copy-headings",
+    "where": "h2#tools-h \"Tools we build with\"",
+    "msg": "\"Tools we build with\" names no product, part, place or section (the one brand line a page may have)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
     "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "pinned",
-    "where": "section#process > div.wrap.mo-ph \"Our project process, from concept to cod\"",
-    "msg": "held on screen for 3 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
-    "fix": "let the section scroll with the page",
-    "widths": [
-     1440,
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "cta",
-    "where": "section#process \"Our project process, from concept to cod\"",
-    "msg": "a section over 1.5 screens long with no link or button in it",
-    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
-    "widths": [
-     1440,
-     390
+     1440
     ],
     "from": "consistency"
    },
    {
     "check": "section-gaps",
-    "where": "section#questions / section#proposal",
-    "msg": "216px between these sections, +46% against the median 148px",
+    "where": "section#tools / footer#contact",
+    "msg": "266px between these sections, +44% against the median 185px of gaps at a change of ground",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
      1440
@@ -160,31 +363,12 @@
    },
    {
     "check": "section-gaps",
-    "where": "section#engineering / section#products",
+    "where": "section#services / section#tools",
     "msg": "uneven space at the edge of a band: 72px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
     "fix": "use one gap between sections (all within 25% of each other)",
     "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#proposal / footer#contact",
-    "msg": "uneven space at the edge of a band: 72px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     1440
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "photo-set",
-    "where": "div.pc > div.pc__view > div.pc__slide:nth-of-type(1) > img \"cityweaver-1.webp\"",
-    "msg": "8 photographs in more than one look: lightness from 0.28 to 0.94; saturation from 0.11 to 0.53; the odd one out is cityweaver-1.webp",
-    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
-    "widths": [
-     1440
+     1440,
+     390
     ],
     "from": "consistency"
    },
@@ -201,7 +385,7 @@
    {
     "check": "label-centre",
     "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Request a proposal\"",
-    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 1 more like it: \"Request a proposal\")",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right)",
     "fix": "centre the label in its button, or fill the empty side with an icon",
     "widths": [
      1440
@@ -209,10 +393,10 @@
     "from": "consistency"
    },
    {
-    "check": "grounds",
-    "where": "main#top > section.hero.hero--photo \"AI and software, built for real users. A\"",
-    "msg": "4 flat grounds across the page (#1b1b1b section, #ffffff section x6, #f3f5f9 section, #0b1f3a footer): three at most (the base, a surface, an inverse)",
-    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "check": "share-meta",
+    "where": "head",
+    "msg": "the head lacks og:image: a shared link shows no picture or title of its own",
+    "fix": "copy the head block of starter.html: og tags, twitter:card, the icon and theme-color (references/system.md, Head)",
     "widths": [
      1440
     ],
@@ -229,8 +413,28 @@
     "from": "consistency"
    },
    {
+    "check": "nav",
+    "where": "header.nav > div.wrap.nav__bar > button.nav__toggle",
+    "msg": "the nav is lopsided: its last item ends 13px inside the content's edge (366px), while its first starts on the other edge",
+    "fix": "start the nav's first item and end its last on the content's two edges",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "no-visual",
+    "where": "section#services \"Services we build. From the model to the\"",
+    "msg": "pictures, effects and mocks cover 23% of this section; a feature section needs a visual (about 25% or more)",
+    "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
     "check": "cta",
-    "where": "section#engineering \"Software engineering services. The produ\"",
+    "where": "section#tools \"Tools we build with\"",
     "msg": "a section over 1.5 screens long with no link or button in it",
     "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
     "widths": [
@@ -239,29 +443,9 @@
     "from": "consistency"
    },
    {
-    "check": "busy-ground",
-    "where": "div.span-2.footer__col:nth-of-type(4) > ul > li:nth-of-type(3) > a \"Advertise\"",
-    "msg": "text over a busy part of a effect (its luminance varies by 0.13 under the words)",
-    "fix": "move the text to a calm part of the picture, or put it on a panel",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "section-gaps",
-    "where": "section#products / section#process",
-    "msg": "323px between these sections, +57% against the median 206px of gaps at a change of ground",
-    "fix": "use one gap between sections (all within 25% of each other)",
-    "widths": [
-     390
-    ],
-    "from": "consistency"
-   },
-   {
     "check": "photo-set",
-    "where": "div.pc > div.pc__view > div.pc__slide:nth-of-type(1) > img \"learning-1.webp\"",
-    "msg": "9 photographs in more than one look: lightness from 0.24 to 0.96; saturation from 0.16 to 0.56; the odd one out is learning-1.webp",
+    "where": "div.wrap > div.hero-text.grid > div.hero__media.hero__media--art > img \"about.webp\"",
+    "msg": "3 photographs in more than one look: lightness from 0.38 to 0.98; warm and cool photographs mixed (b* -5 to +8); the odd one out is about.webp",
     "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
     "widths": [
      390
@@ -269,81 +453,134 @@
     "from": "consistency"
    },
    {
-    "check": "label-centre",
-    "where": "div.card.span-6 > form.form > div.btn-row > button.btn.btn--primary \"Request a proposal\"",
-    "msg": "its label sits 18px off-centre (68px of room at the left, 86px at the right)",
-    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "check": "empty-area",
+    "where": "section#team \"How the team works. Remote, with one pla\"",
+    "msg": "43% of the section is empty: 320px of empty rows between its content, 320px under its last (figure.develop.span-6), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
      390
     ],
     "from": "consistency"
    },
    {
-    "check": "collide",
-    "where": "div.grid.fill > article.card.card--row:nth-of-type(2) > p:nth-of-type(3) > a.link \"See the project\"",
-    "msg": "the words \"See the project\" run out of their section into the next one (section#process): the section is shorter than what it holds",
-    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+    "check": "empty-area",
+    "where": "section#tools \"Tools we build with\"",
+    "msg": "45% of the section is empty: 672px under its last (dd), in its 1491px of rows (WARN over 35%, FAIL over 50%)",
+    "fix": "fill the section: a picture or a second column beside the words, or more of its own content; the section stays one or two screens tall (T-height)",
     "widths": [
-     320
-    ],
-    "from": "consistency"
-   },
-   {
-    "check": "collide",
-    "where": "div.grid.grid--top > div.faq.span-6 > div.faq__item:nth-of-type(6) > p \"Send the form below. We reply by email w\"",
-    "msg": "the words \"Send the form below. We reply by\" run out of their section into the next one (section#proposal): the section is shorter than what it holds",
-    "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
-    "widths": [
-     320
+     390
     ],
     "from": "consistency"
    }
   ],
   "crashed": [],
   "seconds": {
-   "consistency": 146,
+   "consistency": 95,
    "layout": 4
   }
  },
- "open": [],
- "waived": [
+ "open": [
   {
-   "check": "copy-fact",
-   "where": "h1#hero-h \"AI and software, built for real users.\"",
-   "msg": "the first screen holds no number, price, date, place, platform or genre",
-   "fix": "put one hard fact from the brief on the first screen: a number, a price, a date, the place, the platforms it runs on or a game's genre; take it from the brief or remove the claim",
+   "check": "nav",
+   "where": "header.nav > div.wrap.nav__bar > a.nav__logo \"Khaira Digital Solutions Private Limited\"",
+   "msg": "nav link wraps to a second line",
+   "fix": "make the nav one bar from the content's left edge to its right edge, with every link and action inside it",
    "widths": [
-    1440
+    1440,
+    390
    ],
    "from": "consistency",
    "ids": [
-    "copy-fact"
+    "nav"
    ],
    "wheres": [
-    "h1#hero-h \"AI and software, built for real users.\""
-   ],
-   "reason": "The client asked for a short catchy headline in place of the place-name headline, as the studio works remotely. The lead under it names the hard facts: the models (Llama, Mistral) and the clouds (AWS, Azure, Google Cloud)."
+    "header.nav > div.wrap.nav__bar > a.nav__logo \"Khaira Digital Solutions Private Limited\""
+   ]
   },
   {
-   "check": "copy-headings",
-   "where": "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\"",
-   "msg": "\"CityWeaver civic platform\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Write Here e-learning pl\", \"Which AI models do you w\", \"Can you start from an id\", \"Do you work remotely?\", ...)",
-   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "check": "no-visual",
+   "where": "section#tools \"Tools we build with\"",
+   "msg": "no picture, effect or mock in this section; a feature section needs a visual",
+   "fix": "give the section a visual: a UI fragment on a ground, real icons, or a photograph that fits",
+   "widths": [
+    1440,
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "no-visual"
+   ],
+   "wheres": [
+    "section#tools \"Tools we build with\""
+   ]
+  },
+  {
+   "check": "section-height",
+   "where": "section#team \"How the team works. Remote, with one pla\"",
+   "msg": "the section's content does not fit it: its lowest content ends 834px below its top, past 828px (the section less 72px of bottom padding) (SR-2)",
+   "fix": "fit the content above the section's bottom padding (--padb), or make it two screens (.g2) in two groups",
    "widths": [
     1440
    ],
    "from": "consistency",
    "ids": [
-    "copy-headings"
+    "section-height"
    ],
    "wheres": [
-    "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\""
+    "section#team \"How the team works. Remote, with one pla\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.grid.grid--top > div.span-6.svc-lists > div.stack-4:nth-of-type(2) > p \"See the engineering services\"",
+   "msg": "1 text block starts on a left line at x 406, 326px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
    ],
-   "reason": "The two product card headings are the products' own names with their category (CityWeaver civic platform, Write Here e-learning platform), and the other three are FAQ entries, which copy.md allows to be written as the buyer's questions."
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.grid.grid--top > div.span-6.svc-lists > div.stack-4:nth-of-type(2) > p \"See the engineering services\""
+   ]
+  },
+  {
+   "check": "container-edges",
+   "where": "div.frame.toolframe > ul.toolgrid > li:nth-of-type(1) > span.toolgrid__name \"Python\"",
+   "msg": "4 text blocks start on a left line at x 129, 49px from the container's left: text starts on the container's left, or on one split line (x 623, 732, 841) (also \"ML pipelines\", \"PostgreSQL\", \"Databases\") (SR-6)",
+   "fix": "start the text on the container's left, or on the one split line every split shares",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "container-edges"
+   ],
+   "wheres": [
+    "div.frame.toolframe > ul.toolgrid > li:nth-of-type(1) > span.toolgrid__name \"Python\""
+   ]
+  },
+  {
+   "check": "row-lines",
+   "where": "section#tools > div.wrap > div.frame.toolframe > ul.toolgrid \"PythonML pipelinesLlamaOpen-source LLMMi\"",
+   "msg": "a row of 6 items: its first item starts at 129px, the container's left line at 80px; its last item ends at 1311px, the container's right line at 1360px (2px either way) (SR-7)",
+   "fix": "start the row's first item on the container's left line and end its last on the right line, every item one height",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "row-lines"
+   ],
+   "wheres": [
+    "section#tools > div.wrap > div.frame.toolframe > ul.toolgrid \"PythonML pipelinesLlamaOpen-source LLMMi\""
+   ]
   },
   {
    "check": "contrast",
-   "where": "div.grid.fill > article.card.card--row:nth-of-type(1) > p:nth-of-type(3) > a.link \"Visit CityWeaver\"",
+   "where": "div.span-6.svc-lists > div.stack-4:nth-of-type(2) > p > a.link \"See the engineering services\"",
    "msg": "body text over a effect reads at 1.1:1 at its worst tenth (needs 4.5:1), on a busy ground",
    "fix": "put the text on a calm part of the picture, or on a solid panel",
    "widths": [
@@ -354,11 +591,92 @@
     "contrast"
    ],
    "wheres": [
-    "div.grid.fill > article.card.card--row:nth-of-type(1) > p:nth-of-type(3) > a.link \"Visit CityWeaver\""
+    "div.span-6.svc-lists > div.stack-4:nth-of-type(2) > p > a.link \"See the engineering services\""
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "main#top > section.hero.hero--split / section#team",
+   "msg": "118px between these sections, -77% against the median 524px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
    ],
-   "reason": "A scroll-stop artifact: in the 390px crop the product link sits under the Next.js dev indicator and the phone action bar at the screen's foot. Scrolled into view, the link reads on the plain white card."
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "main#top > section.hero.hero--split / section#team"
+   ]
+  },
+  {
+   "check": "section-gaps",
+   "where": "section#tools / footer#contact",
+   "msg": "883px between these sections (never on one screen), +69% against the median 524px",
+   "fix": "use one gap between sections (all within 25% of each other)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "section-gaps"
+   ],
+   "wheres": [
+    "section#tools / footer#contact"
+   ]
+  },
+  {
+   "check": "photo-upscale",
+   "where": "div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img \"img: A laptop on a desk with code open i\"",
+   "msg": "photo-f102159114-500.webp: 390x259 shown at 342x382, blown up 1.48x",
+   "fix": "use a source at least as wide as the picture is shown (twice that for sharp screens)",
+   "widths": [
+    390
+   ],
+   "from": "consistency",
+   "ids": [
+    "photo-upscale"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.grid--top > div.frame.frame--photo > img.frame__img \"img: A laptop on a desk with code open i\""
+   ]
+  },
+  {
+   "check": "collide",
+   "where": "section#services > div.wrap > div.grid.grid--top > div.frame.frame--photo",
+   "msg": "the words \"Tools we build with\" and the card div.grid.grid--top > div.frame.frame--photo of another section lie in one place: the card runs out of its section, which is shorter than what it holds",
+   "fix": "on a phone nothing lies on anything else: let the section grow with its content (min-height for its screens, never a fixed height; --hm: 2 when it needs two) or cut what it holds; keep pictures and cards off the buttons; pad the page under a fixed bar by the bar's height (top: the first section; end: the footer)",
+   "widths": [
+    320
+   ],
+   "from": "consistency",
+   "ids": [
+    "collide"
+   ],
+   "wheres": [
+    "section#services > div.wrap > div.grid.grid--top > div.frame.frame--photo"
+   ]
+  },
+  {
+   "check": "sparse",
+   "where": "#tools section.section.ground-surface \"Tools we build withOpen-source m\"",
+   "msg": "its content fills 48% of its screen; merge it or give it its visual (0.55 is the aim)",
+   "fix": "fill the section or make it a screen shorter",
+   "widths": [
+    390
+   ],
+   "from": "layout",
+   "ids": [
+    "sparse"
+   ],
+   "wheres": [
+    "#tools section.section.ground-surface \"Tools we build withOpen-source m\""
+   ]
   }
  ],
- "warnCount": 19,
- "at": "2026-12-06T17:15:24.346Z"
+ "waived": [],
+ "warnCount": 14,
+ "at": "2026-12-06T20:15:03.415Z",
+ "openTold": true
 }

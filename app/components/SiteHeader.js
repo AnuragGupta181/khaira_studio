@@ -3,6 +3,7 @@
 // Plain <a> links on purpose: the kit's scripts (system.js, motion.js) bind on page load,
 // so every jump to the homepage is a full load.
 import { MAIN_ACTION } from "@/lib/site";
+import BrandMark from "@/app/components/BrandMark";
 
 const Chevron = () => (
   <svg className="chev" viewBox="0 0 12 12" aria-hidden="true">
@@ -14,7 +15,8 @@ const AI_LINKS = [
   ["LLM fine-tuning", "Llama and Mistral on your data"],
   ["RAG knowledge search", "Answers from your own files"],
   ["AI agents", "Act inside your tools"],
-  ["Workflow automation", "Pipelines, webhooks, APIs"],
+  ["Agentic chatbots", "Chat that gets work done"],
+  ["AI guardrails", "Safe, logged AI answers"],
 ];
 
 const ENGINEERING_LINKS = [
@@ -30,7 +32,8 @@ export default function SiteHeader() {
       <div className="wrap nav__bar">
         <a className="skip-link" href="#top">Skip to content</a>
         <a className="nav__logo" href="/#top">
-          <span className="mark" data-mark="arc" aria-hidden="true"></span>Khaira Studio
+          <BrandMark />
+          <span className="brand-name">Khaira Digital Solutions <span className="brand-name__suffix">Private Limited</span></span>
         </a>
         <nav className="nav__links" aria-label="Main">
           <div className="nav__item">

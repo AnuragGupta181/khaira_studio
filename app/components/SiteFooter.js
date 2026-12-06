@@ -1,6 +1,7 @@
 /* eslint-disable @next/next/no-html-link-for-pages -- full page loads on purpose: the kit scripts bind on load */
 // Last screen of every page: the closing call to action (close-type) above the dark directory (footer-dark).
 import { COMPANY, FOOTER_COLUMNS, MAIN_ACTION } from "@/lib/site";
+import BrandMark from "@/app/components/BrandMark";
 
 const Arrow = () => (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -29,10 +30,11 @@ export default function SiteFooter() {
           <div className="grid">
             <div className="span-4 stack-4">
               <a className="nav__logo" href="/#top">
-                <span className="mark" data-mark="arc" aria-hidden="true"></span>Khaira Studio
+                <BrandMark />
+                <span className="brand-name">Khaira Digital Solutions <span className="brand-name__suffix">Private Limited</span></span>
               </a>
               <p className="footer__lede">
-                AI and software engineering by {COMPANY.legalName}. A remote team, working with clients anywhere.
+                AI and software engineering. A remote team, working with clients anywhere.
               </p>
             </div>
             {FOOTER_COLUMNS.map((col) => (
@@ -49,10 +51,14 @@ export default function SiteFooter() {
             ))}
           </div>
           <div className="footer__legal">
-            <span>
-              &copy; 2026 {COMPANY.legalName} &nbsp; <a href="/legal/privacy-policy">Privacy</a> &nbsp;{" "}
-              <a href="/legal/terms-of-service">Terms</a> &nbsp; <a href="/legal/cookie-policy">Cookies</a> &nbsp;{" "}
-              <a href="/legal/refund-policy">Refunds</a>
+            <span className="footer__fine">
+              <span className="footer__copy">&copy; 2026 {COMPANY.legalName}</span>
+              <span className="footer__links">
+                <a href="/legal/privacy-policy">Privacy</a>
+                <a href="/legal/terms-of-service">Terms</a>
+                <a href="/legal/cookie-policy">Cookies</a>
+                <a href="/legal/refund-policy">Refunds</a>
+              </span>
             </span>
             <div className="socials"></div>
             <a className="credits" href="/credits">Photographs via Wikimedia Commons. Icons by Icons8. Product names and logos are trademarks of their owners</a>

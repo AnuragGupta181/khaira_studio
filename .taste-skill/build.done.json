@@ -1,11 +1,11 @@
 {
  "page": null,
- "url": "http://localhost:3000/",
+ "url": "http://localhost:3000/about",
  "root": null,
  "kind": "service",
  "category": "AI and software engineering services",
  "primary": "Request a proposal",
  "rounds": 3,
- "start": "2026-12-06T17:09:50.489Z",
+ "start": "2026-12-06T20:02:06.781Z",
  "by": "gate.mjs --start"
 }

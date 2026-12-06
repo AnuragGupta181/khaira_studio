@@ -14,11 +14,11 @@ const schibsted = Schibsted_Grotesk({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Khaira Studio: AI and software engineering studio in Noida",
+    default: "Khaira Studio: AI and software, built for real users",
     template: "%s | Khaira Studio",
   },
   description:
-    "Khaira Studio fine-tunes open-source LLMs, builds RAG search and AI agents, and ships web, mobile and cloud software for companies, from Sector 120, Noida.",
+    "Khaira Studio fine-tunes open-source LLMs, builds RAG search and AI agents, and ships web, mobile and cloud software for companies, as a remote engineering team.",
   applicationName: "Khaira Studio",
   authors: [{ name: COMPANY.legalName, url: SITE_URL }],
   creator: COMPANY.legalName,
@@ -33,15 +33,15 @@ export const metadata = {
     type: "website",
     url: SITE_URL,
     siteName: "Khaira Studio",
-    title: "Khaira Studio: AI and software engineering studio in Noida",
+    title: "Khaira Studio: AI and software, built for real users",
     description:
       "LLM fine-tuning, RAG search, AI agents and the web, mobile and cloud software around them. Builders of CityWeaver and Write Here.",
-    images: [{ url: "/share.jpg", width: 1440, height: 900, alt: "Khaira Studio, AI engineering studio in Noida" }],
+    images: [{ url: "/share.jpg", width: 1440, height: 900, alt: "Khaira Studio, AI and software built for real users" }],
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Khaira Studio: AI and software engineering studio in Noida",
+    title: "Khaira Studio: AI and software, built for real users",
     description: "LLM fine-tuning, RAG search, AI agents, and web, mobile and cloud engineering.",
     images: ["/share.jpg"],
   },
@@ -72,10 +72,10 @@ const jsonLd = {
       image: `${SITE_URL}/share.jpg`,
       email: COMPANY.email,
       description:
-        "AI and software engineering studio: LLM fine-tuning, RAG search, AI agents, machine learning, workflow automation, fullstack, mobile, cloud, data and embedded engineering.",
+        "AI and software engineering studio: LLM fine-tuning, RAG search, AI agents, machine learning, workflow automation, fullstack, mobile, cloud and data engineering.",
       address: { "@type": "PostalAddress", ...COMPANY.postal },
       areaServed: "IN",
-      knowsAbout: ["Large language models", "Retrieval-augmented generation", "AI agents", "Machine learning", "Cloud computing", "Internet of things"],
+      knowsAbout: ["Large language models", "Retrieval-augmented generation", "AI agents", "Machine learning", "Cloud computing", "Web development"],
       hasOfferCatalog: {
         "@type": "OfferCatalog",
         name: "AI and software engineering services",

@@ -1,11 +1,26 @@
 /* Homepage-only rules the design kit does not cover. */
 
-/* Keep the chip markings at the right edge of the photograph out of the frame. */
-#ai .frame__img { object-position: 18% 50%; }
+/* The AI illustration sits on the page's own white, centred in its frame. */
+.frame--art { background: var(--bg); }
+#ai .frame--art .frame__img { object-fit: contain; }
 
-/* One panel height for both product screens. */
-#products .panel { --p-h: 280px; }
-#products .panel .frame__img { object-position: top center; }
+/* Product screens: a scroll-snap carousel per product, one screen at a time. */
+.pc { --pc-h: 300px; display: grid; gap: var(--s-3); }
+.pc__view { position: relative; height: var(--pc-h); overflow: hidden; border-radius: var(--r-md); border: 1px solid var(--line); background: var(--bg); touch-action: pan-y; cursor: grab; }
+.pc__view:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.pc__slide { position: absolute; inset: 0; opacity: 0; visibility: hidden; transition: opacity 240ms ease, visibility 0s linear 240ms; }
+.pc__slide[data-on] { opacity: 1; visibility: visible; transition: opacity 240ms ease; }
+.pc__slide img { display: block; width: 100%; height: 100%; object-fit: cover; object-position: top center; user-select: none; }
+.pc__bar { display: flex; align-items: center; justify-content: space-between; gap: var(--s-3); }
+.pc__btn { display: grid; place-items: center; width: 44px; height: 44px; border-radius: 999px; border: 1px solid var(--line); background: var(--bg); color: var(--ink); cursor: pointer; transition: background-color 160ms ease, transform 120ms ease; }
+.pc__btn:hover { background: var(--surface); }
+.pc__btn:active { transform: scale(0.96); }
+.pc__btn svg { width: 16px; height: 16px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.pc__dots { display: flex; gap: 0; }
+.pc__dot { width: 32px; height: 44px; border: 0; background: none; padding: 0; cursor: pointer; display: grid; place-items: center; }
+.pc__dot::before { content: ""; width: 8px; height: 8px; border-radius: 999px; background: var(--line); transition: background-color 160ms ease, width 160ms ease; }
+.pc__dot[aria-current="true"]::before { background: var(--accent); width: 20px; }
+@media (prefers-reduced-motion: reduce) { .pc__slide, .pc__slide[data-on] { transition: none; } }
 
 /* The eight engineering services read as two short columns beside the photograph. */
 @media (min-width: 640px) {
@@ -13,27 +28,35 @@
   #engineering .rows > li:nth-child(2) { padding-top: 0; }
 }
 
-/* The desk photograph under the contact details keeps a 3:2 frame. */
-#proposal .frame { aspect-ratio: 3 / 2; }
+/* Contact lines: an icon beside the address and the email. */
+.contact-line { display: flex; align-items: flex-start; gap: var(--s-3); font-style: normal; }
+.contact-line .ic { margin-top: 2px; }
 
 /* The enquiry form sits on the alternate ground, as the booking-form recipe asks. */
 #proposal .card { background: var(--g-alt); }
 #proposal .field textarea { min-height: 200px; }
 
-@media (min-width: 640px) and (max-width: 1023px) {
-  #products .panel { --p-h: 240px; }
-}
-
-@media (min-width: 1024px) and (max-width: 1279px) {
-  #products .panel { --p-h: 240px; }
-}
-
-@media (max-width: 639px) {
-  #products .panel { --p-h: 200px; }
-}
+@media (max-width: 1279px) { .pc { --pc-h: 240px; } }
+@media (max-width: 639px) { .pc { --pc-h: clamp(200px, 36svh, 300px); } .pc__slide img { object-position: left top; } }
 
 /* The open answers spread down the whole screen, so the FAQ ends where the section does. */
 #questions .faq { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
 @media (max-width: 639px) {
   #questions .grid.fill { height: 100%; grid-template-rows: auto 1fr; }
 }
+
+/* Service icons sit before each name in the AI and engineering lists. */
+.rows__name { display: flex; align-items: center; gap: var(--s-3); }
+.rows__name .rows__icon { flex: none; }
+
+/* The approach loop runs under the statement, sized so the section stays one screen. */
+.statement__art { display: block; width: 100%; height: auto; max-height: 40svh; object-fit: contain; object-position: left bottom; margin-top: var(--s-6); }
+.statement__still { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  video.statement__art { display: none; }
+  .statement__still { display: block; }
+}
+
+/* Code-drawn illustrations in a text column: full column width, no frame. */
+.art { display: block; width: 100%; height: auto; }
+#questions .art { max-width: 440px; margin-top: var(--s-4); }

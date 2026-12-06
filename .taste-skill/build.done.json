@@ -3,9 +3,9 @@
  "url": "http://localhost:3000/",
  "root": null,
  "kind": "service",
- "category": "Software and AI engineering studio",
+ "category": "AI and software engineering services",
  "primary": "Request a proposal",
  "rounds": 3,
- "start": "2026-12-06T15:03:14.156Z",
+ "start": "2026-12-06T17:09:50.489Z",
  "by": "gate.mjs --start"
 }

@@ -34,3 +34,7 @@ next-env.d.ts
 .taste-skill/chrome-*
 shots/
 tiles/
+
+# design kit checker output, rewritten on every run
+.taste-skill/gate/
+.taste-skill/build.json

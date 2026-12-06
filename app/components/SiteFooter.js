@@ -32,7 +32,7 @@ export default function SiteFooter() {
                 <span className="mark" data-mark="arc" aria-hidden="true"></span>Khaira Studio
               </a>
               <p className="footer__lede">
-                AI and software engineering by {COMPANY.legalName}, {COMPANY.district}.
+                AI and software engineering by {COMPANY.legalName}. A remote team, working with clients anywhere.
               </p>
             </div>
             {FOOTER_COLUMNS.map((col) => (
@@ -55,7 +55,7 @@ export default function SiteFooter() {
               <a href="/legal/refund-policy">Refunds</a>
             </span>
             <div className="socials"></div>
-            <a className="credits" href="/credits">Photographs via Wikimedia Commons. Product names and logos are trademarks of their owners</a>
+            <a className="credits" href="/credits">Photographs via Wikimedia Commons. Icons by Icons8. Product names and logos are trademarks of their owners</a>
           </div>
         </div>
       </div>

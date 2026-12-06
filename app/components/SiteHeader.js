@@ -21,7 +21,7 @@ const ENGINEERING_LINKS = [
   ["Fullstack products", "Web and SaaS applications"],
   ["Mobile apps", "iOS and Android, one codebase"],
   ["Cloud and DevOps", "AWS, Azure, Google Cloud"],
-  ["Embedded and IoT", "ESP32 and ARM firmware"],
+  ["Web scraping and data", "Clean, structured data"],
 ];
 
 export default function SiteHeader() {
@@ -51,7 +51,7 @@ export default function SiteHeader() {
                 </div>
                 <a className="menu-card span-3 start-10" href="/#products">
                   <div className="panel">
-                    <img className="frame__img" src="/cityweaver/1.png" alt="CityWeaver home screen" width="1918" height="961" />
+                    <img className="frame__img" src="/products/cityweaver-1.webp" alt="CityWeaver home screen" width="1280" height="642" />
                   </div>
                   <span className="t-card">CityWeaver</span>
                   <span className="t-small muted">Civic platform we built and run</span>

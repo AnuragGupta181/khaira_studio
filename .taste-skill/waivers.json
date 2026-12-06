@@ -1,3 +1,17 @@
 [
-  {"check": "copy-headings", "target": "article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\"", "reason": "The two product card headings are the products' own names with their category (CityWeaver civic platform, Write Here e-learning platform), and the other three are FAQ entries, which copy.md allows to be written as the buyer's questions."}
+  {
+    "check": "copy-headings",
+    "target": "article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\"",
+    "reason": "The two product card headings are the products' own names with their category (CityWeaver civic platform, Write Here e-learning platform), and the other three are FAQ entries, which copy.md allows to be written as the buyer's questions."
+  },
+  {
+    "check": "copy-fact",
+    "target": "h1#hero-h",
+    "reason": "The client asked for a short catchy headline in place of the place-name headline, as the studio works remotely. The lead under it names the hard facts: the models (Llama, Mistral) and the clouds (AWS, Azure, Google Cloud)."
+  },
+  {
+    "check": "contrast",
+    "target": "article.card.card--row:nth-of-type(1) > p:nth-of-type(3) > a.link",
+    "reason": "A scroll-stop artifact: in the 390px crop the product link sits under the Next.js dev indicator and the phone action bar at the screen's foot. Scrolled into view, the link reads on the plain white card."
+  }
 ]

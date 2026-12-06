@@ -9,6 +9,7 @@
 @source not "../.taste-skill";
 @source not "../shots";
 @source not "../public/assets";
+@source not "../CLAUDE.md";
 
 /* Pages built on the design kit use kit class names (start-7, grid, span-6) that are also
    Tailwind utility names (start-7 = inset-inline-start). Keep them out of the scan so
@@ -17,6 +18,7 @@
 @source not "./components/SiteHeader.js";
 @source not "./components/SiteFooter.js";
 @source not "./credits";
+@source not "./components/ProductCarousel.js";
 
 /* The older inner pages use Tailwind's `grid` utility, so Tailwind emits `.grid { display: grid }`
    in its utilities layer, which outranks the kit layer. The kit stacks a split with a fill photo

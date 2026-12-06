@@ -5,6 +5,8 @@
         buttons arrow, mark arc, palette brand (white, navy ink, blue accent), type schibsted
   moments: word-highlight in #approach, photo-chapters in #process
   Every photograph except the product screens is a licensed stand-in from Wikimedia Commons.
+  Illustrations in public/art are drawn in code with anidoodle (source: ../khaira-art).
+  Service icons in public/icons are Icons8 Fluent PNGs.
 */
 import {
   AI_SERVICES,
@@ -15,16 +17,30 @@ import {
   PROCESS,
   PRODUCTS,
 } from "@/lib/site";
+import ProductCarousel from "./components/ProductCarousel";
 import "./home.css";
 
 export const metadata = {
   title: {
-    absolute: "Khaira Studio: AI and software engineering studio in Noida",
+    absolute: "Khaira Studio: AI and software, built for real users",
   },
   alternates: { canonical: "/" },
 };
 
 const IMG = "/assets/img";
+
+// A service icon from public/icons; decorative, the name beside it carries the meaning.
+const Icon = ({ name }) => (
+  <img
+    className="ic ic-28 rows__icon"
+    src={`/icons/${name}.png`}
+    width="28"
+    height="28"
+    alt=""
+    loading="lazy"
+    decoding="async"
+  />
+);
 
 const Arrow = () => (
   <svg className="m-arrow" viewBox="0 0 12 12" aria-hidden="true">
@@ -50,16 +66,16 @@ export default function Home() {
         <picture className="hero__bg" data-phone-fill>
           <source
             media="(max-width: 639px)"
-            srcSet={`${IMG}/photo-f17445617-780x975.webp 780w`}
+            srcSet={`${IMG}/photo-f61740057-780x975.webp 780w`}
             sizes="100vw"
           />
           <img
-            src={`${IMG}/photo-f17445617.webp`}
-            srcSet={`${IMG}/photo-f17445617-500.webp 500w, ${IMG}/photo-f17445617-960.webp 960w, ${IMG}/photo-f17445617-1280.webp 1280w, ${IMG}/photo-f17445617.webp 1920w`}
+            src={`${IMG}/photo-f61740057.webp`}
+            srcSet={`${IMG}/photo-f61740057-500.webp 500w, ${IMG}/photo-f61740057-960.webp 960w, ${IMG}/photo-f61740057-1280.webp 1280w, ${IMG}/photo-f61740057.webp 1920w`}
             sizes="100vw"
             width="1920"
             height="1272"
-            alt="An aisle between rows of dark server racks with status lights"
+            alt="A developer writing code on a laptop, seen over the shoulder"
             fetchPriority="high"
             decoding="async"
             data-source="stand-in"
@@ -69,11 +85,10 @@ export default function Home() {
         <div className="wrap">
           <div className="hero-text">
             <div className="hero__text">
-              <h1 id="hero-h">AI engineering studio in Noida</h1>
+              <h1 id="hero-h">AI and software, built for real users.</h1>
               <p className="hero__lead">
-                We fine-tune open-source models like Llama and Mistral on your
-                data, build RAG search and AI agents, and ship the web, mobile
-                and cloud software around them.
+                A remote team. We fine-tune Llama and Mistral, build RAG search
+                and AI agents, and ship them on AWS, Azure and Google Cloud.
               </p>
               <div className="btn-row">
                 <a className="btn btn--primary" href="#proposal">
@@ -107,7 +122,10 @@ export default function Home() {
               <ul className="rows">
                 {AI_SERVICES.map((s) => (
                   <li key={s.name}>
-                    <span className="rows__name">{s.name}</span>
+                    <span className="rows__name">
+                      <Icon name={s.icon} />
+                      {s.name}
+                    </span>
                     <p>{s.line}</p>
                   </li>
                 ))}
@@ -118,19 +136,17 @@ export default function Home() {
                 </a>
               </p>
             </div>
-            <div className="frame frame--photo frame--fill span-6 start-7">
+            <div className="frame frame--art frame--fill span-6 start-7">
               <img
                 className="frame__img"
-                src={`${IMG}/photo-f41243545.webp`}
-                srcSet={srcSet("photo-f41243545")}
-                sizes="(max-width: 639px) 320vw, (max-width: 1023px) 100vw, 50vw"
-                width="1280"
-                height="859"
-                alt="A large processor chip with memory stacks beside it, seen up close"
+                src="/art/ai.webp"
+                width="1200"
+                height="1200"
+                alt="An AI agent reads a stack of documents and answers on a screen, with the source marked under the answer"
                 loading="lazy"
                 decoding="async"
-                data-source="stand-in"
-                data-subject="stand-in"
+                data-source="client"
+                data-subject="product"
               />
             </div>
           </div>
@@ -152,6 +168,31 @@ export default function Home() {
             system that passes the pilot is ready for{" "}
             <strong>real users</strong>.
           </p>
+          {/* One line from data to real users: database, model, interface, cloud, people. A 4 s loop. */}
+          <video
+            className="statement__art"
+            autoPlay
+            muted
+            loop
+            playsInline
+            preload="metadata"
+            poster="/art/approach-poster.webp"
+            width="1600"
+            height="600"
+            aria-label="An isometric line carries data packets from a database through an AI model, a screen and a cloud server to three users"
+          >
+            <source src="/art/approach.webm" type="video/webm" />
+            <source src="/art/approach.mp4" type="video/mp4" />
+          </video>
+          <img
+            className="statement__art statement__still"
+            src="/art/approach-poster.webp"
+            width="1600"
+            height="600"
+            alt=""
+            loading="lazy"
+            decoding="async"
+          />
         </div>
       </section>
 
@@ -173,7 +214,10 @@ export default function Home() {
             <ul className="rows span-6">
               {ENGINEERING_SERVICES.map((s) => (
                 <li key={s.name}>
-                  <span className="rows__name">{s.name}</span>
+                  <span className="rows__name">
+                    <Icon name={s.icon} />
+                    {s.name}
+                  </span>
                   <p>{s.line}</p>
                 </li>
               ))}
@@ -219,19 +263,7 @@ export default function Home() {
                 className="card card--row card--open span-6"
                 key={p.name}
               >
-                <div className="panel">
-                  <img
-                    className="frame__img"
-                    src={p.image}
-                    alt={p.alt}
-                    width={p.width}
-                    height={p.height}
-                    loading="lazy"
-                    decoding="async"
-                    data-source="client"
-                    data-subject="product"
-                  />
-                </div>
+                <ProductCarousel name={p.name} screens={p.screens} />
                 <h3>{p.title}</h3>
                 <p>{p.line}</p>
                 <p className="t-small muted">{p.stack}</p>
@@ -310,6 +342,15 @@ export default function Home() {
                   Contact the team
                 </a>
               </p>
+              <img
+                className="art"
+                src="/art/questions.webp"
+                width="1600"
+                height="1200"
+                alt="Two speech panels, a question at the back and a blue answer in front"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="faq span-6 start-7">
               {FAQ.map((f) => (
@@ -336,37 +377,24 @@ export default function Home() {
               <h2 id="proposal-h">Contact us about your project</h2>
               <p>
                 Describe the problem, the data you have and when you need it. We
-                reply by email with questions or a first plan.
+                work remotely with teams anywhere and reply by email with
+                questions or a first plan.
               </p>
-              <address className="visit__address">
-                {COMPANY.district}
-                <br />
-                {COMPANY.region}
-              </address>
-              <p>
-                <a
-                  className="link"
-                  href="https://www.openstreetmap.org/search?query=Sector%20120%20Noida"
-                  rel="noopener"
-                >
-                  See the area
+              <p className="contact-line">
+                <img className="ic ic-24" src="/icons/email.png" width="24" height="24" alt="" />
+                <a className="link" href={`mailto:${COMPANY.email}`}>
+                  {COMPANY.email}
                 </a>
               </p>
-              <div className="frame frame--photo">
-                <img
-                  className="frame__img"
-                  src={`${IMG}/photo-f61684225.webp`}
-                  srcSet={srcSet("photo-f61684225")}
-                  sizes="(max-width: 639px) 188vw, (max-width: 1023px) 100vw, 42vw"
-                  width="1280"
-                  height="853"
-                  alt="A laptop and a desktop monitor on a tidy wooden desk by a window"
-                  loading="lazy"
-                  decoding="async"
-                  data-source="stand-in"
-                  data-subject="stand-in"
-                />
-              </div>
+              <img
+                className="art"
+                src="/art/contact.webp"
+                width="1800"
+                height="1200"
+                alt="A letterbox with an envelope going into its slot and its blue flag raised"
+                loading="lazy"
+                decoding="async"
+              />
             </div>
             <div className="card span-6 start-7">
               <form

@@ -11,10 +11,8 @@ export const metadata = {
 
 // Every photograph id the homepage shows.
 const USED = new Set([
-  "f17445617",
-  "f41243545",
+  "f61740057",
   "f62049414",
-  "f61684225",
   ...PROCESS.map((c) => c.img.replace("photo-", "")),
 ]);
 
@@ -28,6 +26,13 @@ export default function CreditsPage() {
         <p>
           The photographs on this site come from Wikimedia Commons under the licences below. Product screens of
           CityWeaver and Write Here are our own. Product names and logos are trademarks of their owners.
+        </p>
+        <p>
+          Service icons are by{" "}
+          <a className="link" href="https://icons8.com" rel="noopener">
+            Icons8
+          </a>
+          . The illustrations are drawn in code by Khaira Studio.
         </p>
         <ul className="rows">
           {entries.map((c) => (

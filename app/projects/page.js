@@ -3,11 +3,6 @@
 import React, { useState, useEffect, useRef } from "react";
 import Image from 'next/image';
 import Link from "next/link";
-import { BackgroundBeamsWithCollision } from "@/components/ui/background-beams-with-collision";
-import { TypingAnimation } from "@/components/magicui/typing-animation";
-import { Globe } from "@/components/magicui/globe";
-import { BackgroundLines } from "@/components/ui/background-lines";
-import { SparklesText } from "@/components/magicui/sparkles-text";
 import ProjectCarouselCard from "@/app/components/ProjectCarouselCard";
 
 const featuredProjects = [
@@ -52,29 +47,23 @@ const ProjectPage = () => {
       {/* Mobile Hero View (Clean full width edge-to-edge with generous top gap) */}
       <section className="sm:hidden relative w-full bg-gradient-to-br from-blue-50 via-indigo-50 to-slate-50 pt-32 pb-16 px-6 text-center border-b border-gray-100">
         <h1 className="text-4xl font-extrabold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent leading-tight mb-4 mt-4">
-          <TypingAnimation className="text-4xl">Featured Projects</TypingAnimation>
+          Featured Projects
         </h1>
         <p className="text-sm font-medium text-gray-700 leading-relaxed max-w-xl mx-auto mt-2">
           Explore our flagship engineering case studies featuring interactive image carousels, live platform links, and fullstack technology architectures.
         </p>
       </section>
 
-      {/* Desktop Hero View (Interactive Beams, Rays & Full 3D Globe) */}
+      {/* Desktop Hero View */}
       <div className="hidden sm:block relative w-full min-h-screen bg-gradient-to-br from-blue-500/5 via-indigo-500/5 to-cyan-500/5">
-        <BackgroundBeamsWithCollision className="min-h-screen w-full flex items-center justify-center pt-24">
-          <BackgroundLines className="w-full min-h-screen flex flex-col items-center justify-center px-4 py-20">
+        <div className="min-h-screen w-full flex items-center justify-center pt-24">
+          <div className="w-full min-h-screen flex flex-col items-center justify-center px-4 py-20">
             <section className="relative w-full min-h-[80vh] flex items-center justify-center py-20">
-              {/* Full Globe Background Centered in Middle */}
-              <div className="absolute inset-0 z-10 flex items-center justify-center pointer-events-none">
-                <div className="w-[85vw] max-w-[680px] aspect-square opacity-85 transition-all duration-300">
-                  <Globe />
-                </div>
-              </div>
 
               {/* Hero Content with Gap below Top Header */}
               <div className="relative z-20 max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 text-center pt-24">
                 <h1 className="text-6xl lg:text-7xl m-6 font-extrabold bg-gradient-to-r from-blue-600 via-indigo-600 to-cyan-500 bg-clip-text text-transparent leading-tight">
-                  <TypingAnimation className="text-6xl lg:text-7xl">Featured Projects</TypingAnimation>
+                  Featured Projects
                 </h1>
 
                 <p className="text-lg md:text-xl font-medium text-gray-700 leading-relaxed max-w-3xl mx-auto mt-6 px-2">
@@ -82,16 +71,16 @@ const ProjectPage = () => {
                 </p>
               </div>
             </section>
-          </BackgroundLines>
-        </BackgroundBeamsWithCollision>
+          </div>
+        </div>
       </div>
 
       {/* Projects Showcase Grid */}
       <section className="max-w-7xl mx-auto px-4 py-10 sm:py-20">
         <div className="text-center mb-16">
-          <SparklesText className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
+          <h2 className="text-4xl sm:text-5xl font-bold text-gray-900 mb-4">
             Production Case Studies
-          </SparklesText>
+          </h2>
           <p className="text-gray-600 text-lg max-w-2xl mx-auto">
             Explore our flagship platforms engineered for smart city governance and interactive edtech learning.
           </p>

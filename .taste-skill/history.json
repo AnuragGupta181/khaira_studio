@@ -1,0 +1,40 @@
+{
+ "palettes": [],
+ "types": [],
+ "dealt": [
+  "newsreader",
+  "outfit",
+  "schibsted"
+ ],
+ "moments": [
+  {
+   "id": "photo-chapters",
+   "at": "2026-12-06T15:03:26.248Z",
+   "seed": "35e57ecf"
+  },
+  {
+   "id": "word-highlight",
+   "at": "2026-12-06T15:03:26.248Z",
+   "seed": "35e57ecf"
+  }
+ ],
+ "photos": [
+  {
+   "trade": "office",
+   "lead": null,
+   "ids": [
+    "c877",
+    "d183"
+   ],
+   "sections": [
+    "desk",
+    "notebook",
+    "paper",
+    "hands",
+    "writing"
+   ],
+   "seed": "kkksc1",
+   "at": "2026-12-06T15:04:27.602Z"
+  }
+ ]
+}

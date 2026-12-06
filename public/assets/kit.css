@@ -1,0 +1,12 @@
+/* Loads the design kit into its own cascade layer.
+   Order: Tailwind theme and base (preflight) < kit < Tailwind components and utilities.
+   The kit beats Tailwind's reset on the new pages, and Tailwind utility classes
+   still win on the older inner pages that use them. */
+@layer theme, base, kit, components, utilities;
+
+@import url("/assets/system.css") layer(kit);
+@import url("/assets/ui/cards.css") layer(kit);
+@import url("/assets/backgrounds/backgrounds.css") layer(kit);
+@import url("/assets/layout/layout.css") layer(kit);
+@import url("/assets/icons/icon.css") layer(kit);
+@import url("/assets/ui/base.css") layer(kit);

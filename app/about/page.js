@@ -3,8 +3,6 @@
 import React, { useEffect, useState } from 'react';
 import { Award, Users, Lightbulb, Code, Brain, Cloud, Star, Cpu, Server, Terminal, Smartphone, Search, Layers, Workflow, Bot } from 'lucide-react';
 import Image from 'next/image';
-import { WordRotate } from '@/components/magicui/word-rotate';
-import { SparklesText } from '@/components/magicui/sparkles-text';
 
 const slides = [
   {
@@ -111,7 +109,7 @@ const AboutPage = () => {
       {/* What We Do */}
       <section id="services-about" className="py-20 bg-gradient-to-br from-blue-50/60 via-slate-50 to-indigo-50/60">
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-1xl font-bold mb-10 text-gray-900"><SparklesText className='text-4xl'>What We Do</SparklesText></h2>
+          <h2 className="text-1xl font-bold mb-10 text-gray-900"><span className='text-4xl'>What We Do</span></h2>
           <div className="grid grid-cols-1 md:grid-cols-3 gap-10">
             {[
               { title: 'Fullstack Engineering', icon: <Code className="w-8 h-8" />, text: 'High-performance web applications and API microservices.' },
@@ -164,7 +162,7 @@ const AboutPage = () => {
             alt="Our Mission"
           />
           <div className={fadeInUp('mission')}>
-            <h2 className="text-4xl font-bold mb-4 text-gray-900"><SparklesText>Our Mission</SparklesText></h2>
+            <h2 className="text-4xl font-bold mb-4 text-gray-900">Our Mission</h2>
             <p className="text-gray-600 text-lg leading-relaxed">
               To empower founders and enterprises with robust, production-grade software solutions. From Concept-to-Code (C-to-C) execution to AI fine-tuning and embedded hardware integration, we build systems designed for scalability and reliability.
             </p>
@@ -181,7 +179,7 @@ const AboutPage = () => {
               </h2>
             </div>
 
-            <h2 className="text-4xl font-bold mb-6 p-4 text-center"><SparklesText>Engineering Domains</SparklesText></h2>
+            <h2 className="text-4xl font-bold mb-6 p-4 text-center">Engineering Domains</h2>
             <div className="grid grid-cols-2 font-bold md:grid-cols-3 lg:grid-cols-4 gap-4 text-sm">
               {[
                 "Fullstack Product",
@@ -216,7 +214,7 @@ const AboutPage = () => {
       {/* Why Choose Us */}
       <section id="why-us" className="py-20 bg-white">
         <div className="max-w-6xl mx-auto px-6 text-center">
-          <h2 className="text-4xl font-bold mb-10 text-gray-900"><SparklesText>Why Choose Us</SparklesText></h2>
+          <h2 className="text-4xl font-bold mb-10 text-gray-900">Why Choose Us</h2>
           <div className="grid grid-cols-1 md:grid-cols-4 gap-10">
             {[
               { label: "12+ Years Engineering", icon: <Star className="w-8 h-8" /> },

@@ -1,0 +1,39 @@
+/* Homepage-only rules the design kit does not cover. */
+
+/* Keep the chip markings at the right edge of the photograph out of the frame. */
+#ai .frame__img { object-position: 18% 50%; }
+
+/* One panel height for both product screens. */
+#products .panel { --p-h: 280px; }
+#products .panel .frame__img { object-position: top center; }
+
+/* The eight engineering services read as two short columns beside the photograph. */
+@media (min-width: 640px) {
+  #engineering .rows { display: grid; grid-template-columns: 1fr 1fr; column-gap: var(--s-6); align-content: start; }
+  #engineering .rows > li:nth-child(2) { padding-top: 0; }
+}
+
+/* The desk photograph under the contact details keeps a 3:2 frame. */
+#proposal .frame { aspect-ratio: 3 / 2; }
+
+/* The enquiry form sits on the alternate ground, as the booking-form recipe asks. */
+#proposal .card { background: var(--g-alt); }
+#proposal .field textarea { min-height: 200px; }
+
+@media (min-width: 640px) and (max-width: 1023px) {
+  #products .panel { --p-h: 240px; }
+}
+
+@media (min-width: 1024px) and (max-width: 1279px) {
+  #products .panel { --p-h: 240px; }
+}
+
+@media (max-width: 639px) {
+  #products .panel { --p-h: 200px; }
+}
+
+/* The open answers spread down the whole screen, so the FAQ ends where the section does. */
+#questions .faq { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+@media (max-width: 639px) {
+  #questions .grid.fill { height: 100%; grid-template-rows: auto 1fr; }
+}

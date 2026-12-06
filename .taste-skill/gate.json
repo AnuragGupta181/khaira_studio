@@ -1,0 +1,313 @@
+{
+ "start": "2026-12-06T15:03:14.156Z",
+ "round": 1,
+ "idle": 0,
+ "errors": 0,
+ "status": "pass",
+ "history": [
+  {
+   "at": "2026-12-06T15:32:10.762Z",
+   "mode": "hook",
+   "host": "claude",
+   "status": "fail",
+   "fails": 25,
+   "round": 0,
+   "reused": false,
+   "stopHookActive": false,
+   "decision": "block",
+   "reason": "25 FAILs remain (not a round: the gate has not been run by hand in this build yet):"
+  },
+  {
+   "at": "2026-12-06T15:35:49.094Z",
+   "mode": "manual",
+   "status": "fail",
+   "fails": 9,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T16:11:37.544Z",
+   "mode": "manual",
+   "status": "pass",
+   "fails": 0,
+   "round": 1,
+   "reused": false,
+   "stopHookActive": false
+  },
+  {
+   "at": "2026-12-06T16:12:01.659Z",
+   "mode": "hook",
+   "host": "claude",
+   "decision": "allow",
+   "reason": "no build is active here",
+   "stopHookActive": true
+  }
+ ],
+ "max": 3,
+ "marker": {
+  "page": null,
+  "url": "http://localhost:3000/",
+  "root": null,
+  "kind": "service",
+  "category": "Software and AI engineering studio",
+  "primary": "Request a proposal",
+  "rounds": 3,
+  "start": "2026-12-06T15:03:14.156Z",
+  "by": "gate.mjs --start"
+ },
+ "roundKey": "7685ab018e3c5d37:58d3bd66",
+ "roundFree": false,
+ "idleFree": false,
+ "blockKey": null,
+ "fp": "59d6e95cfea9f8ce",
+ "page": "http://localhost:3000/",
+ "found": {
+  "fails": [
+   {
+    "check": "copy-headings",
+    "where": "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\"",
+    "msg": "\"CityWeaver civic platform\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Write Here e-learning pl\", \"Which AI models do you w\", \"Can you deploy on our ow\", \"Can you start from an id\", ...)",
+    "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+    "widths": [
+     1440
+    ],
+    "from": "consistency",
+    "ids": [
+     "copy-headings"
+    ],
+    "wheres": [
+     "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\""
+    ]
+   }
+  ],
+  "warns": [
+   {
+    "check": "scroll-reveal",
+    "where": "section#approach > div.wrap > p.mo-wh__text \"A model is one part of a product. We bui\"",
+    "msg": "starts \"color\" (0.2 s) the moment it is scrolled into view (an IntersectionObserver) on span.mo-w:nth-of-type(1) (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "scroll-reveal",
+    "where": "section#process \"Our project process, from concept to cod\"",
+    "msg": "starts \"opacity\" (0.4 s) the moment it is scrolled into view (an IntersectionObserver) on div.mo-ph__words (inside a dealt moment's section, [data-moment]: an enter moment is expected on every kind; its still is judged under reduced motion)",
+    "fix": "show it at rest: no fade, rise or unmask when it is scrolled into view",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "pinned",
+    "where": "section#process > div.wrap.mo-ph \"Our project process, from concept to cod\"",
+    "msg": "held on screen for 3 screens of scroll (position: sticky) while the page moves on (inside a dealt moment's section, [data-moment]: expected on every kind, two moments at most, house rule; its still is judged under reduced motion)",
+    "fix": "let the section scroll with the page",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "text-only",
+    "where": "section#questions \"Questions\"",
+    "msg": "the section is only text: no picture, icon, mock or effect in it",
+    "fix": "give the section a visual: a photograph that fits, the real icons, or a UI fragment on a ground",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#process \"Our project process, from concept to cod\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#questions / section#proposal",
+    "msg": "216px between these sections, +46% against the median 148px",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#engineering / section#products",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "section-gaps",
+    "where": "section#proposal / footer#contact",
+    "msg": "uneven space at the edge of a band: 72px outside its edge, 116px inside it (the space on either side of a change of ground reads as one gap only when the two match)",
+    "fix": "use one gap between sections (all within 25% of each other)",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "proximity",
+    "where": "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\"",
+    "msg": "touches the picture or panel above it (1px) (and 1 more like it: \"Write Here e-learning pl\")",
+    "fix": "leave 8px or more between a picture and its caption, and more between rows than inside a row",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-set",
+    "where": "div.grid.fill > article.card.card--row:nth-of-type(2) > div.panel > img.frame__img \"2.jpeg\"",
+    "msg": "8 photographs in more than one look: lightness from 0.21 to 0.88; saturation from 0.14 to 0.54; the odd one out is 2.jpeg",
+    "fix": "grade the photographs to one look (light, colour, warmth), or replace the odd one out",
+    "widths": [
+     1440,
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-credit",
+    "where": "(the page text)",
+    "msg": "1 library source (wikimedia): the page credits wikimedia; confirm each shows the client's own product, place or people",
+    "fix": "confirm the library photograph shows the client's own product, place or people; otherwise replace it",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"Request a proposal\"",
+    "msg": "its label sits 18px off-centre (25px of room at the left, 43px at the right) (and 1 more like it: \"Request a proposal\")",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "grounds",
+    "where": "main#top > section.hero.hero--photo \"AI engineering studio in Noida We fine-t\"",
+    "msg": "4 flat grounds across the page (#1b1b1b section, #ffffff section x6, #f3f5f9 section, #0b1f3a footer): three at most (the base, a surface, an inverse)",
+    "fix": "three flat grounds at most (the base, one surface, one inverse): lay the other bands on one of them",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "action-repeat",
+    "where": "header.nav > div.wrap.nav__bar > div.nav__actions > a.btn.btn--primary \"request a proposal\"",
+    "msg": "\"request a proposal\" shows 2 times on the first screen at 1440px (nav, hero): the nav's button and the hero's; nothing else on the screen may repeat it",
+    "fix": "show the action once a screen besides the nav's button: the hero's, the close's or the phone bar's, never all at once",
+    "widths": [
+     1440
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "cta",
+    "where": "section#engineering \"Software engineering services. The produ\"",
+    "msg": "a section over 1.5 screens long with no link or button in it",
+    "fix": "add the action: a button in the hero, one on every priced item, one in the closing section",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "busy-ground",
+    "where": "div.span-2.footer__col:nth-of-type(4) > ul > li:nth-of-type(3) > a \"Advertise\"",
+    "msg": "text over a busy part of a effect (its luminance varies by 0.13 under the words)",
+    "fix": "move the text to a calm part of the picture, or put it on a panel",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "label-centre",
+    "where": "div.card.span-6 > form.form > div.btn-row > button.btn.btn--primary \"Request a proposal\"",
+    "msg": "its label sits 18px off-centre (68px of room at the left, 86px at the right)",
+    "fix": "centre the label in its button, or fill the empty side with an icon",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "fade-cut",
+    "where": "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(2) > p:nth-of-type(1) \"An e-learning platform with virtual clas\"",
+    "msg": "a line of article.card.card--row:nth-of-type(2) fades out under its edge (\"An e-learning platform\"): drawn at a fraction of #2c3e57 on #f3f5f9, half-erased",
+    "fix": "fit the mock's rows inside its panel (fewer rows, a taller panel), or end the fade below the last whole row: no row half-erased",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   },
+   {
+    "check": "photo-weight",
+    "where": "div.grid.fill > article.card.card--row:nth-of-type(1) > div.panel > img.frame__img \"1.png\"",
+    "msg": "2 photographs are 3x or more wider than drawn on the phone, with no srcset: 1.png is 1918px (1083 KB) for a 342px frame; on a phone it arrives late and its frame shows only its ground until then",
+    "fix": "give each photograph srcset and sizes (a 800px and a 1600px file), or a smaller file: the frame never shows empty",
+    "widths": [
+     390
+    ],
+    "from": "consistency"
+   }
+  ],
+  "crashed": [],
+  "seconds": {
+   "consistency": 144,
+   "layout": 4
+  }
+ },
+ "open": [],
+ "waived": [
+  {
+   "check": "copy-headings",
+   "where": "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\"",
+   "msg": "\"CityWeaver civic platform\" names no product, part, place or section (6 headings like it; at most one brand line per page) (and 5 more like it: \"Write Here e-learning pl\", \"Which AI models do you w\", \"Can you deploy on our ow\", \"Can you start from an id\", ...)",
+   "fix": "name the thing in every heading: the product, a part, the place or a section noun",
+   "widths": [
+    1440
+   ],
+   "from": "consistency",
+   "ids": [
+    "copy-headings"
+   ],
+   "wheres": [
+    "div.wrap > div.grid.fill > article.card.card--row:nth-of-type(1) > h3 \"CityWeaver civic platform\""
+   ],
+   "reason": "The two product card headings are the products' own names with their category (CityWeaver civic platform, Write Here e-learning platform), and the other three are FAQ entries, which copy.md allows to be written as the buyer's questions."
+  }
+ ],
+ "warnCount": 19,
+ "at": "2026-12-06T16:11:37.545Z",
+ "session": "b7d58361-598b-4da0-9ffe-519561356109",
+ "manual": true
+}

@@ -2,7 +2,6 @@
 
 import React, { useState } from "react";
 import { Mail, MapPin, Send } from "lucide-react";
-import { BorderBeam } from "@/components/magicui/border-beam";
 
 const ContactPage = () => {
   const [submitted, setSubmitted] = useState(false);
@@ -63,7 +62,7 @@ const ContactPage = () => {
                     name="name"
                     required
                     placeholder="John Doe"
-                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
                   />
                 </div>
                 <div>
@@ -73,7 +72,7 @@ const ContactPage = () => {
                     name="email"
                     required
                     placeholder="john@example.com"
-                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                    className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
                   />
                 </div>
               </div>
@@ -85,7 +84,7 @@ const ContactPage = () => {
                   name="subject"
                   required
                   placeholder="Fullstack Web App / LLM Fine-Tuning / Cloud DevOps"
-                  className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
+                  className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm"
                 />
               </div>
 
@@ -96,7 +95,7 @@ const ContactPage = () => {
                   rows={4}
                   required
                   placeholder="Tell us about your technical project requirements..."
-                  className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:outline-none focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm resize-none"
+                  className="w-full px-4 py-3.5 rounded-xl border border-gray-200 bg-slate-50/50 text-gray-900 placeholder-gray-400 focus:border-blue-500 focus:ring-2 focus:ring-blue-100 transition-all text-sm resize-none"
                 ></textarea>
               </div>
 
@@ -109,7 +108,6 @@ const ContactPage = () => {
             </form>
           )}
 
-          <BorderBeam duration={8} size={150} borderWidth={2} colorFrom="#2563eb" colorTo="#06b6d4" />
         </div>
 
         {/* Direct Contact Cards Column */}

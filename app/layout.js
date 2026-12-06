@@ -1,187 +1,159 @@
-import { Geist, Geist_Mono } from "next/font/google";
+import { Schibsted_Grotesk } from "next/font/google";
+import Script from "next/script";
 import "./globals.css";
-import Navbar from "./components/nav";
-import Footer from "./components/Footer";
-import { Pointer } from "@/components/magicui/pointer";
+import SiteHeader from "./components/SiteHeader";
+import SiteFooter from "./components/SiteFooter";
+import { AI_SERVICES, COMPANY, ENGINEERING_SERVICES, MAIN_ACTION, PRODUCTS, SITE_URL } from "@/lib/site";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
-});
-
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
+  variable: "--font-schibsted",
+  display: "swap",
 });
 
 export const metadata = {
+  metadataBase: new URL(SITE_URL),
   title: {
-    default: "Khaira Studio | Fullstack Engineering, AI Model Fine-Tuning & Cloud Solutions",
+    default: "Khaira Studio: AI and software engineering studio in Noida",
     template: "%s | Khaira Studio",
   },
   description:
-    "Khaira Studio by Khaira Digital Solutions Private Limited provides end-to-end fullstack product development, AI model fine-tuning, web scraping, cloud deployment (AWS/Azure), embedded hardware integration, and flagship production platforms like CityWeaver & Write Here.",
-  keywords: [
-    "Khaira Studio",
-    "Khaira Digital Solutions Private Limited",
-    "CityWeaver Platform",
-    "Write Here Platform",
-    "Smart City GIS Infrastructure",
-    "Interactive E-Learning EdTech",
-    "Fullstack Product Development",
-    "Frontend Engineering Next.js React",
-    "Backend Architecture Microservices",
-    "Mobile App Development iOS Android",
-    "Web Scraping Engines Data Mining",
-    "Concept to Code C-to-C",
-    "Enterprise Solutions ERP CRM",
-    "Workflow Automation Webhooks",
-    "Machine Learning AI RAG",
-    "LLM Model Fine-Tuning",
-    "Cloud Deployment Azure AWS DevOps",
-    "Embedded Hardware Integration IoT",
-    "Software Engineering Studio Noida India",
-  ],
-  authors: [
-    {
-      name: "Khaira Digital Solutions Private Limited",
-      url: "https://khairadigitalsolutions.com",
-    },
-  ],
-  creator: "Khaira Digital Solutions Private Limited",
-  metadataBase: new URL("https://khairadigitalsolutions.com"),
-  alternates: {
-    canonical: "https://khairadigitalsolutions.com",
-  },
+    "Khaira Studio fine-tunes open-source LLMs, builds RAG search and AI agents, and ships web, mobile and cloud software for companies, from Sector 120, Noida.",
+  applicationName: "Khaira Studio",
+  authors: [{ name: COMPANY.legalName, url: SITE_URL }],
+  creator: COMPANY.legalName,
+  publisher: COMPANY.legalName,
+  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
-    googleBot: {
-      index: true,
-      follow: true,
-      "max-video-preview": -1,
-      "max-image-preview": "large",
-      "max-snippet": -1,
-    },
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
   },
   openGraph: {
-    title: "Khaira Studio | Fullstack Engineering, AI & Cloud Solutions",
-    description:
-      "Engineers of flagship production platforms including CityWeaver Smart City Portal & Write Here EdTech. Fullstack web & mobile apps, LLM fine-tuning, cloud DevOps, and hardware integration.",
-    url: "https://khairadigitalsolutions.com",
-    siteName: "Khaira Studio - Khaira Digital Solutions Private Limited",
-    images: [
-      {
-        url: "/scheme-gloge.png",
-        width: 1200,
-        height: 630,
-        alt: "Khaira Studio - Software & AI Engineering Solutions",
-      },
-    ],
-    locale: "en_US",
     type: "website",
+    url: SITE_URL,
+    siteName: "Khaira Studio",
+    title: "Khaira Studio: AI and software engineering studio in Noida",
+    description:
+      "LLM fine-tuning, RAG search, AI agents and the web, mobile and cloud software around them. Builders of CityWeaver and Write Here.",
+    images: [{ url: "/share.jpg", width: 1440, height: 900, alt: "Khaira Studio, AI engineering studio in Noida" }],
+    locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Khaira Studio | Software & AI Engineering Solutions",
-    description:
-      "Fullstack engineering, LLM model fine-tuning, cloud deployment (AWS/Azure), and flagship platforms CityWeaver & Write Here.",
-    images: ["/scheme-gloge.png"],
-    creator: "@khairadigital",
+    title: "Khaira Studio: AI and software engineering studio in Noida",
+    description: "LLM fine-tuning, RAG search, AI agents, and web, mobile and cloud engineering.",
+    images: ["/share.jpg"],
   },
-  icons: {
-    icon: "/favicon.ico",
-    shortcut: "/favicon-16x16.png",
-    apple: "/apple-touch-icon.png",
+  other: {
+    "site-kind": "other",
+    "page-type": "service",
   },
+};
+
+export const viewport = {
+  width: "device-width",
+  initialScale: 1,
+  viewportFit: "cover",
   themeColor: "#ffffff",
 };
 
+// Structured data for search engines: the company, where it is, and what it offers.
 const jsonLd = {
   "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Khaira Digital Solutions Private Limited",
-  "alternateName": "Khaira Studio",
-  "url": "https://khairadigitalsolutions.com",
-  "logo": "https://khairadigitalsolutions.com/scheme-gloge.png",
-  "image": "https://khairadigitalsolutions.com/scheme-gloge.png",
-  "description": "Fullstack product engineering, LLM model fine-tuning, web scraping engines, cloud infrastructure (AWS/Azure), embedded hardware integration, and flagship production applications including CityWeaver and Write Here Platform.",
-  "address": {
-    "@type": "PostalAddress",
-    "streetAddress": "Prateek Laurel, Sector 120",
-    "addressLocality": "Noida",
-    "addressRegion": "Uttar Pradesh",
-    "postalCode": "201301",
-    "addressCountry": "IN"
-  },
-  "email": "info@khairadigital.com",
-  "priceRange": "$$",
-  "hasOfferCatalog": {
-    "@type": "OfferCatalog",
-    "name": "Software & AI Engineering Deliverables",
-    "itemListElement": [
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Fullstack Product Development"
-        }
+  "@graph": [
+    {
+      "@type": "ProfessionalService",
+      "@id": `${SITE_URL}/#organization`,
+      name: COMPANY.legalName,
+      alternateName: COMPANY.brand,
+      url: SITE_URL,
+      logo: `${SITE_URL}/icon.svg`,
+      image: `${SITE_URL}/share.jpg`,
+      email: COMPANY.email,
+      description:
+        "AI and software engineering studio: LLM fine-tuning, RAG search, AI agents, machine learning, workflow automation, fullstack, mobile, cloud, data and embedded engineering.",
+      address: { "@type": "PostalAddress", ...COMPANY.postal },
+      areaServed: "IN",
+      knowsAbout: ["Large language models", "Retrieval-augmented generation", "AI agents", "Machine learning", "Cloud computing", "Internet of things"],
+      hasOfferCatalog: {
+        "@type": "OfferCatalog",
+        name: "AI and software engineering services",
+        itemListElement: [...AI_SERVICES, ...ENGINEERING_SERVICES].map((s) => ({
+          "@type": "Offer",
+          itemOffered: { "@type": "Service", name: s.name, description: s.line },
+        })),
       },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "LLM Fine-Tuning & AI Agents"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "CityWeaver Platform - Smart City Governance GIS"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Write Here Platform - Interactive E-Learning Whiteboard"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Cloud Deployment & DevOps Architecture (AWS/Azure)"
-        }
-      },
-      {
-        "@type": "Offer",
-        "itemOffered": {
-          "@type": "Service",
-          "name": "Embedded Systems & IoT Integration"
-        }
-      }
-    ]
-  }
+    },
+    ...PRODUCTS.map((p) => ({
+      "@type": "SoftwareApplication",
+      name: p.name,
+      description: p.line,
+      applicationCategory: "WebApplication",
+      operatingSystem: "Web",
+      creator: { "@id": `${SITE_URL}/#organization` },
+      ...(p.link.href.startsWith("http") ? { url: p.link.href } : {}),
+    })),
+    {
+      "@type": "WebSite",
+      "@id": `${SITE_URL}/#website`,
+      url: SITE_URL,
+      name: COMPANY.brand,
+      publisher: { "@id": `${SITE_URL}/#organization` },
+    },
+  ],
 };
+
+// Page palette and type, as the kit's start.mjs printed it for the brand colours.
+// html:root outranks the shadcn :root tokens in globals.css.
+const PALETTE = `html:root{
+  --p-bg:#ffffff;--p-surface:#f3f5f9;--p-ink:#0b1f3a;--p-muted:#5e6d81;
+  --p-accent:#1d4ed8;--p-accent-ink:#ffffff;--p-action:#1d4ed8;--p-action-ink:#ffffff;
+  --p-inv-bg:#0b1f3a;--p-inv-surface:#192c47;--p-inv-ink:#ffffff;--p-inv-muted:#99a3b0;
+  --p-inv-accent:#ffffff;--p-inv-accent-ink:#0b1f3a;--p-inv-action:#ffffff;--p-inv-action-ink:#0b1f3a;
+  --font-display:var(--font-schibsted),system-ui,sans-serif;
+  --font-text:var(--font-schibsted),system-ui,sans-serif;
+  --display-weight:400;--display-tracking:-0.035em;--display-tracking-xl:-0.042em;--ly-scale:0.98;
+}`;
+
+// The hero waits for motion.js before its words fade in; 700 ms is the fallback.
+const BOOT = `document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);`;
 
 export default function RootLayout({ children }) {
   return (
-    <html lang="en">
+    <html
+      lang="en"
+      data-type="service"
+      data-radius="soft"
+      data-buttons="arrow"
+      data-motion=""
+      className={schibsted.variable}
+      suppressHydrationWarning
+    >
       <head>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
-        />
+        {/* The design kit is plain CSS in public/assets, layered by kit.css. */}
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/assets/kit.css" />
+        {/* eslint-disable-next-line @next/next/no-css-tags */}
+        <link rel="stylesheet" href="/assets/motion/motion.css" />
+        <style dangerouslySetInnerHTML={{ __html: PALETTE }} />
+        <script dangerouslySetInnerHTML={{ __html: BOOT }} />
+        <Script src="/assets/backgrounds/backgrounds.js" strategy="beforeInteractive" />
+        <link rel="modulepreload" href="/assets/moments/moments.js" />
+        <link rel="modulepreload" href="/assets/moments/lib.js" />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
-      <body
-        className={`${geistSans.variable} ${geistMono.variable} antialiased bg-black`}
-      >
-        <Navbar />
+      <body>
+        <SiteHeader />
         {children}
-        <Pointer className="fill-purple-500" />
-        <Footer />
+        <SiteFooter />
+        {/* Phone action bar: system.js shows it once the hero's button has scrolled away. */}
+        <nav className="actionbar" aria-label="Quick actions">
+          <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>
+        </nav>
+        <Script src="/assets/system.js" type="module" strategy="afterInteractive" />
+        <Script src="/assets/motion/motion.js" type="module" strategy="afterInteractive" />
+        <Script src="/assets/layout/layout.js" type="module" strategy="afterInteractive" />
       </body>
     </html>
   );

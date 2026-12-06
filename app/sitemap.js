@@ -1,5 +1,7 @@
+import { SITE_URL } from '@/lib/site';
+
 export default function sitemap() {
-  const baseUrl = 'https://khairadigitalsolutions.com';
+  const baseUrl = SITE_URL;
   const currentDate = new Date().toISOString();
 
   const routes = [
@@ -21,6 +23,7 @@ export default function sitemap() {
     '/legal/cookie-policy',
     '/legal/refund-policy',
     '/legal/grievance',
+    '/credits',
   ];
 
   return routes.map((route) => ({

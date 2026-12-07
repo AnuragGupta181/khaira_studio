@@ -60,3 +60,8 @@
 /* Code-drawn illustrations in a text column: full column width, no frame. */
 .art { display: block; width: 100%; height: auto; }
 #questions .art { max-width: 440px; margin-top: var(--s-4); }
+
+/* The film: one 16:9 video that fits the screen under its heading, click to play. */
+.film { display: grid; justify-items: start; }
+.film__video { display: block; width: min(100%, calc(56svh * 16 / 9)); aspect-ratio: 16 / 9; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); background: #0b1f3a; object-fit: cover; }
+@media (max-width: 639px) { .film__video { width: 100%; } }

@@ -4,6 +4,7 @@
   deal: hero photo, nav nav-mega, close close-type, footer footer-dark, rhythm surface-pairs,
         buttons arrow, mark arc, palette brand (white, navy ink, blue accent), type schibsted
   moments: word-highlight in #approach, photo-chapters in #process
+  film: #film, a click-to-play video (public/video), no moment
   Every photograph except the product screens is a licensed stand-in from Wikimedia Commons.
   Illustrations in public/art are drawn in code with anidoodle (source: ../khaira-art).
   Service icons in public/icons are Icons8 Fluent PNGs.
@@ -100,6 +101,31 @@ export default function Home() {
                 </a>
               </div>
             </div>
+          </div>
+        </div>
+      </section>
+
+      {/* FILM: a 22-second film about the studio; click to play, poster first */}
+      <section className="section" id="film" aria-labelledby="film-h">
+        <div className="wrap">
+          <div className="section-head">
+            <h2 id="film-h">
+              See us in 22 seconds. <span className="muted">Models, products and how we work.</span>
+            </h2>
+          </div>
+          <div className="film">
+            <video
+              className="film__video"
+              controls
+              playsInline
+              preload="none"
+              poster="/video/khaira-film.jpg"
+              width="1920"
+              height="1080"
+              aria-label="A 22-second film: the AI pipeline from data to real users, our three products and how we build"
+            >
+              <source src="/video/khaira-film.mp4" type="video/mp4" />
+            </video>
           </div>
         </div>
       </section>

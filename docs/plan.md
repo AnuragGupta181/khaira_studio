@@ -35,6 +35,9 @@ Last updated: 2026-12-07 (after deploy of `b15f15b`).
 - [x] Audit of 14 pages at 320, 360, 390, 768, 1024, 1280, 1440 px: no sideways overflow, no clipped elements
 - [x] Font rule: body text fixed size on every screen, only headings are fluid
 
+### Homepage video
+- [x] New 22-second film (new name, Pixel K), `#film` section after the hero, click to play with poster; files in `public/video/` (2026-12-07)
+
 ### Release
 - [x] ESLint clean, production build passes, all 21 routes return 200
 - [x] Merged to `main`, pushed, Vercel production deploy READY (`b15f15b`)
@@ -54,6 +57,8 @@ Nothing is assigned. Past helpers (`khaira-studio-7b`: inner pages and docs) hav
 ## To do
 
 ### SEO
+- [ ] Film: the closing scene shows `khairadigital.com`. If the real domain is `khairadigitalsolutions.com`, change `brag-output/work/video.html` and re-render (steps in `docs/assets.md`).
+- [ ] Add `VideoObject` JSON-LD for the film once the domain is settled.
 - [ ] Decide the real domain. Vercel serves `khairadigital.com` and `www.khairadigital.com`. `CLAUDE.md`, `lib/site.js` and the sitemap say `khairadigitalsolutions.com`, which did not resolve to Vercel when checked. Fix the domain in Vercel or the site URL in code, not both blindly.
 - [ ] Put the site URL in one place. It is still hardcoded in `next-sitemap.config.cjs` and `app/robots.js` besides `lib/site.js` (`SITE_URL`).
 - [ ] Keep the route list in `app/sitemap.js` in step with the pages (hand-maintained).

@@ -40,3 +40,7 @@ Marketing is for any business (ads, search, content, brand design). Advertise is
 5. Add the route to the `routes` array in `app/sitemap.js`.
 6. Using a photo not on the site yet: add its id to the `USED` set in `app/credits/page.js` (or to a `PROCESS` entry in `lib/site.js`).
 7. Run the layout checker at all five sizes, then copy lint and `pnpm lint`.
+
+## Homepage `#film`
+
+A one-screen section right after the hero: heading plus a 16:9 video (`public/video/khaira-film.mp4`). It adds no moment. Checked at 390, 768, 1024 and 1440 px: no overflow, exactly one screen tall.

@@ -64,3 +64,11 @@ The client's own screens. Originals are in `public/cityweaver/` and `public/teac
 - Favicons: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`. JSON-LD logo: `public/brand/khaira-logo-512.png`.
 - Share image: `public/share.jpg`, the homepage hero tile at 1440x900.
 - Source files and rules: `brand/README.md`; rebuild with `python3 brand/source/build_brand.py .`. The lockup SVGs there still draw the old wordmark.
+
+## Homepage film
+
+- Files: `public/video/khaira-film.mp4` (1920x1080, 30 fps, 21.6 s, about 2 MB) and `khaira-film.jpg` (poster, also frame 0 of the video).
+- Used in the `#film` section of `app/page.js` (click to play, `preload="none"`, no autoplay). Styles at the end of `app/home.css`.
+- Source: `brag-output/work/` (git-ignored; keep a local copy): `video.html` draws every frame from time, `music.py` makes `music.wav`, `manim/pipeline.py` is scene 2.
+- Re-render: `CHROME_PROFILE=<temp folder outside the repo> node capture.mjs <out> all`, then `ffmpeg -framerate 30 -i <out>/%04d.png -i music.wav -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -movflags +faststart -shortest khaira-film.mp4`. Copy frame 75 over frame 0 first so the poster is the idle thumbnail.
+- Name rule: the film says "Khaira Digital Solutions", never "Khaira Studio".

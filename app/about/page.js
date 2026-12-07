@@ -98,7 +98,7 @@ export default function AboutPage() {
       </section>
 
       {/* TEAM: how the remote team works, beside one photograph that develops (picture-develops) */}
-      <section className="section" id="team" style={{ "--hm": 2 }} aria-labelledby="team-h">
+      <section className="section" id="team" aria-labelledby="team-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="team-h">
@@ -133,7 +133,7 @@ export default function AboutPage() {
       </section>
 
       {/* SERVICES: the two lists by name, with their icons */}
-      <section className="section" id="services" style={{ "--hm": 2 }} aria-labelledby="services-h">
+      <section className="section" id="services" aria-labelledby="services-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="services-h">
@@ -195,7 +195,7 @@ export default function AboutPage() {
       </section>
 
       {/* TOOLS: the real tools by their own marks, then the company facts */}
-      <section className="section ground-surface" id="tools" style={{ "--hm": 2 }} aria-labelledby="tools-h">
+      <section className="section ground-surface" id="tools" aria-labelledby="tools-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="tools-h">Tools we build with</h2>

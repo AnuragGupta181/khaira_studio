@@ -65,7 +65,7 @@ export default function ContactPage() {
               <img
                 src={`${IMG}/photo-f102159114.webp`}
                 srcSet={srcSet("photo-f102159114")}
-                sizes="(max-width: 639px) 300vw, (max-width: 1023px) 170vw, 1280px"
+                sizes="(max-width: 639px) 100vw, (max-width: 1023px) 170vw, 1280px"
                 width="1280"
                 height="853"
                 alt="A laptop on a desk with code open in an editor"
@@ -99,7 +99,7 @@ export default function ContactPage() {
       </section>
 
       {/* PROPOSAL: the enquiry form, the homepage's recipe */}
-      <section className="section" id="proposal" style={{ "--hm": 2 }} aria-labelledby="proposal-h">
+      <section className="section" id="proposal" aria-labelledby="proposal-h">
         <div className="wrap">
           <div className="grid grid--top fill">
             <div className="span-5 stack-4">
@@ -268,7 +268,6 @@ export default function ContactPage() {
       <section
         className="section ground-surface"
         id="questions"
-        style={{ "--hm": 2 }}
         aria-labelledby="faq-h"
       >
         <div className="wrap">

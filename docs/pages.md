@@ -24,7 +24,7 @@ Marketing is for any business (ads, search, content, brand design). Advertise is
 ## Page rules
 
 - `main id="top"`, then `main > section`, each with one `.wrap` and its h2 first.
-- Each section is exactly one or two screens tall at 1440x900. Phone heights are set inline with `style={{ "--hm": 2 }}`.
+- Standard sections retain the kit's desktop sizing. On phones, they grow with their content. Live scroll chapters manage their own height.
 - One hero entrance (`data-enter`) and one dealt moment per page; two on a long page.
 - Links are plain `<a>`, never `next/link`: the kit scripts bind on page load. Disable `@next/next/no-html-link-for-pages` at the top of the file, with the reason.
 - `<img>` is used on purpose; disable `@next/next/no-img-element` the same way.
@@ -43,4 +43,4 @@ Marketing is for any business (ads, search, content, brand design). Advertise is
 
 ## Homepage `#film`
 
-A one-screen section right after the hero: heading plus a 16:9 video (`public/video/khaira-film.mp4`). It adds no moment. Checked at 390, 768, 1024 and 1440 px: no overflow, exactly one screen tall.
+Right after the hero, the heading and 16:9 video (`public/video/khaira-film.mp4`) form a content-height section on phones and a one-screen section on desktop.

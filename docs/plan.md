@@ -34,6 +34,7 @@ Last updated: 2026-12-07 (after deploy of `b15f15b`).
 - [x] Footer: "Privacy" hung beside the copyright on phones (`b15f15b`)
 - [x] Audit of 14 pages at 320, 360, 390, 768, 1024, 1280, 1440 px: no sideways overflow, no clipped elements
 - [x] Font rule: body text fixed size on every screen, only headings are fluid
+- [x] Fix mobile section spacing and image sizing across public pages (2026-12-07, commit: Fix mobile spacing across public pages)
 
 ### Homepage video
 - [x] New 22-second film (new name, Pixel K), `#film` section after the hero, click to play with poster; files in `public/video/` (2026-12-07)
@@ -43,8 +44,6 @@ Last updated: 2026-12-07 (after deploy of `b15f15b`).
 - [x] Merged to `main`, pushed, Vercel production deploy READY (`b15f15b`)
 
 ## In progress
-
-Nothing is running right now. No agent is assigned.
 
 | Task | Owner (session) | Files | Started |
 | --- | --- | --- | --- |

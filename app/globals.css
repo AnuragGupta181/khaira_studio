@@ -67,6 +67,32 @@
 }
 @media (max-width: 639px) {
   main > .hero--photo { --photo: 34svh; }
+
+  /* Stacked sections follow their content. Live scroll chapters manage their own height. */
+  main#top > .section:not(.is-live),
+  footer.closing {
+    height: auto;
+    min-height: 0;
+    padding-block: var(--s-6);
+    scroll-margin-top: var(--nav);
+  }
+
+  main > .section > .wrap > .fill,
+  .grid.fill > .frame--fill {
+    flex: none;
+  }
+
+  .grid.fill > .frame--fill { min-height: 0; }
+  .frame--photo.frame--fill { aspect-ratio: 3 / 2; }
+  .frame--art.frame--fill { aspect-ratio: 1; }
+
+  main > :is(.hero--split, .hero--film) { min-height: 0; }
+  .hero--split .hero__media { flex: none; min-height: 0; aspect-ratio: 3 / 2; }
+  .hero--film .hero__media > img { position: static; width: 100%; height: auto; }
+
+  /* Leave room for the fixed action bar at the end of the page. */
+  footer.closing { padding-bottom: calc(var(--s-6) + var(--bar)); }
+  footer.closing > .wrap { grid-template-rows: auto auto; }
 }
 
 /* Footer fine print: the copyright, then the legal links in one row; on a phone the links take their own line. */

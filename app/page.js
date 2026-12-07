@@ -134,7 +134,6 @@ export default function Home() {
       <section
         className="section"
         id="ai"
-        style={{ "--hm": 2 }}
         aria-labelledby="ai-h"
       >
         <div className="wrap">
@@ -226,7 +225,6 @@ export default function Home() {
       <section
         className="section"
         id="engineering"
-        style={{ "--hm": 2 }}
         aria-labelledby="eng-h"
       >
         <div className="wrap">
@@ -253,7 +251,7 @@ export default function Home() {
                 className="frame__img"
                 src={`${IMG}/photo-f62049414.webp`}
                 srcSet={srcSet("photo-f62049414")}
-                sizes="(max-width: 639px) 320vw, (max-width: 1023px) 100vw, 50vw"
+                sizes="(max-width: 1023px) 100vw, 50vw"
                 width="1280"
                 height="853"
                 alt="Lines of colour-highlighted source code on a monitor"
@@ -271,7 +269,6 @@ export default function Home() {
       <section
         className="section ground-surface"
         id="products"
-        style={{ "--hm": 2 }}
         aria-labelledby="products-h"
       >
         <div className="wrap">
@@ -353,7 +350,6 @@ export default function Home() {
       <section
         className="section"
         id="questions"
-        style={{ "--hm": 2 }}
         aria-labelledby="faq-h"
       >
         <div className="wrap">
@@ -394,7 +390,6 @@ export default function Home() {
       <section
         className="section"
         id="proposal"
-        style={{ "--hm": 2 }}
         aria-labelledby="proposal-h"
       >
         <div className="wrap">

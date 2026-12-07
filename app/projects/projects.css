@@ -4,7 +4,7 @@
    and the drawing sits whole on the frame's right, clear of the words' box at the lower left. */
 .hero--film .hero__media--art { background: var(--bg); border: 1px solid var(--line); }
 .hero--film .hero__media--art > img { object-fit: contain; object-position: right center; left: auto; width: 64%; }
-@media (max-width: 1023px) {
+@media (min-width: 640px) and (max-width: 1023px) {
   .hero--film .hero__media--art > img { width: 100%; height: 56%; object-position: center top; }
 }
 

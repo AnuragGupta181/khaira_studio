@@ -39,11 +39,8 @@
 @media (max-width: 1279px) { .pc { --pc-h: 240px; } }
 @media (max-width: 639px) { .pc { --pc-h: clamp(170px, 22svh, 220px); } .pc__slide img { object-position: left top; } }
 
-/* The open answers spread down the whole screen, so the FAQ ends where the section does. */
+/* On larger screens, spread the answers down to the section's foot. */
 #questions .faq { align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
-@media (max-width: 639px) {
-  #questions .grid.fill { height: 100%; grid-template-rows: auto 1fr; }
-}
 
 /* Service icons sit before each name in the AI and engineering lists. */
 .rows__name { display: flex; align-items: center; gap: var(--s-3); }
@@ -64,4 +61,5 @@
 /* The film: one 16:9 video that fits the screen under its heading, click to play. */
 .film { display: grid; justify-items: start; }
 .film__video { display: block; width: min(100%, calc(56svh * 16 / 9)); aspect-ratio: 16 / 9; height: auto; border-radius: var(--r-md); border: 1px solid var(--line); background: #0b1f3a; object-fit: cover; }
+
 @media (max-width: 639px) { .film__video { width: 100%; } }

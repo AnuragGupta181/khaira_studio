@@ -91,7 +91,7 @@ export default function ConsultancyPage() {
       </section>
 
       {/* AREAS: the three review areas beside the illustration */}
-      <section className="section" id="areas" style={{ "--hm": 2 }} aria-labelledby="areas-h">
+      <section className="section" id="areas" aria-labelledby="areas-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="areas-h">

@@ -142,7 +142,6 @@ export default function ProjectsPage() {
       <section
         className="section ground-surface"
         id="screens"
-        style={{ "--hm": 2 }}
         aria-labelledby="screens-h"
       >
         <div className="wrap">
@@ -170,7 +169,7 @@ export default function ProjectsPage() {
       </section>
 
       {/* STACK: what each product runs on, the real tool marks beside each name */}
-      <section className="section" id="stack" style={{ "--hm": 2 }} aria-labelledby="stack-h">
+      <section className="section" id="stack" aria-labelledby="stack-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="stack-h">The stack behind each product</h2>

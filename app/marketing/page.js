@@ -95,7 +95,7 @@ export default function MarketingPage() {
       </section>
 
       {/* SERVICES: the four services beside one photograph that develops (picture-develops) */}
-      <section className="section" id="services" style={{ "--hm": 2 }} aria-labelledby="services-h">
+      <section className="section" id="services" aria-labelledby="services-h">
         <div className="wrap">
           <div className="section-head">
             <h2 id="services-h">

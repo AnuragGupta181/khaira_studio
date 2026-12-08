@@ -41,3 +41,6 @@ tiles/
 
 # local video renders
 /brag-output
+
+# minified copy of the design kit, made by tools/minify-assets.mjs
+/public/assets-min/

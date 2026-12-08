@@ -4,6 +4,7 @@ import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
+import CookieConsent from "./components/CookieConsent";
 import { AI_SERVICES, COMPANY, ENGINEERING_SERVICES, MAIN_ACTION, PRODUCTS, SITE_URL, GTM_ID } from "@/lib/site";
 
 const schibsted = Schibsted_Grotesk({
@@ -15,7 +16,7 @@ const schibsted = Schibsted_Grotesk({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Khaira Digital Solution: AI and software, built for real users",
+    default: "Khaira Digital Solution: AI and software for real users",
     template: "%s | Khaira Digital Solution",
   },
   description:
@@ -120,6 +121,9 @@ const PALETTE = `html:root{
 // The hero waits for motion.js before its words fade in; 700 ms is the fallback.
 const BOOT = `document.documentElement.classList.add('m-enter','mo-js');setTimeout(function(){document.documentElement.classList.add('m-enter-done')},700);setTimeout(function(){document.documentElement.classList.add('mo-safe')},2500);`;
 
+// Consent Mode: analytics stays denied until the visitor accepts (saved in localStorage).
+const CONSENT = `window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('consent','default',{analytics_storage:'denied',ad_storage:'denied',ad_user_data:'denied',ad_personalization:'denied',wait_for_update:500});try{if(localStorage.getItem('kds-cookie-consent')==='granted')gtag('consent','update',{analytics_storage:'granted'})}catch(e){}`;
+
 export default function RootLayout({ children }) {
   return (
     <html
@@ -131,9 +135,8 @@ export default function RootLayout({ children }) {
       className={schibsted.variable}
       suppressHydrationWarning
     >
-      {/* Google Tag Manager: GA4 and other tags are set up inside the GTM container. */}
-      <GoogleTagManager gtmId={GTM_ID} />
       <head>
+        <script dangerouslySetInnerHTML={{ __html: CONSENT }} />
         {/* The design kit is plain CSS in public/assets, layered by kit.css. */}
         {/* eslint-disable-next-line @next/next/no-css-tags */}
         <link rel="stylesheet" href="/assets/kit.css" />
@@ -146,6 +149,8 @@ export default function RootLayout({ children }) {
         <link rel="modulepreload" href="/assets/moments/lib.js" />
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
+      {/* Google Tag Manager: GA4 and other tags are set up inside the GTM container. */}
+      <GoogleTagManager gtmId={GTM_ID} />
       <body>
         <noscript>
           <iframe
@@ -159,6 +164,7 @@ export default function RootLayout({ children }) {
         <SiteHeader />
         {children}
         <SiteFooter />
+        <CookieConsent />
         {/* Phone action bar: system.js shows it once the hero's button has scrolled away. */}
         <nav className="actionbar" aria-label="Quick actions">
           <a className="btn btn--primary" href={MAIN_ACTION.href}>{MAIN_ACTION.label}</a>

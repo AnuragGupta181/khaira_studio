@@ -1,3 +1,8 @@
+import { existsSync } from "node:fs";
+
+// tools/minify-assets.mjs writes minified kit copies here before each build.
+const MINIFIED = existsSync("public/assets-min");
+
 /** @type {import('next').NextConfig} */
 const nextConfig = {
   images: {
@@ -12,6 +17,12 @@ const nextConfig = {
     ],
   },
   poweredByHeader: false,
+  async rewrites() {
+    if (!MINIFIED) return [];
+    return {
+      beforeFiles: [{ source: "/assets/:path(.*\\.(?:css|js))", destination: "/assets-min/:path" }],
+    };
+  },
   async headers() {
     return [
       {

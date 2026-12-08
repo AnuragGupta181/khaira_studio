@@ -55,4 +55,6 @@ Adding or renaming a page means updating the route list by hand in **`app/sitema
 - Design checks: `node ~/.claude/skills/design-taste-frontend/scripts/gate.mjs --start http://localhost:3000/ --kind service --category "AI and software engineering services" --primary "Request a proposal"`, then `gate.mjs --profile <a temp folder>` until `GATE: PASS`. Waivers (5 at most, one finding each) are in `.taste-skill/waivers.json`.
 - `next.config.mjs` uses `images.domains`. Any new remote image host must be added there, or `next/image` will fail.
 - `package.json` name is `finalpro` and the `description` / `main` fields are leftover boilerplate. Ignore them.
+- **Minified kit**: `pnpm build` runs `tools/minify-assets.mjs` (prebuild) and writes minified copies of `public/assets` CSS and JS to `public/assets-min/` (git-ignored). `next.config.mjs` rewrites `/assets/*.css|js` to them when the folder exists. Never edit the copies; edit the sources, and `pnpm dev` serves the sources.
+- **Analytics and cookies**: Google Tag Manager (`GTM_ID` in `lib/site.js`) loads through `@next/third-parties` in `app/layout.js`. GA4 is set up inside the GTM container. Consent Mode starts denied; `app/components/CookieConsent.js` is the banner and stores the answer in localStorage (`kds-cookie-consent`).
 - `.next/` and generated `public/sitemap*.xml` are build output.

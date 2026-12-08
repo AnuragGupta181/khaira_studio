@@ -1,0 +1,16 @@
+/* Cookie banner. Kit tokens and .btn classes only; no new colours. */
+.cookie {
+  position: fixed; z-index: 60; left: 16px; right: 16px; bottom: 16px;
+  max-width: 560px; padding: 20px;
+  display: grid; gap: 16px;
+  background: var(--card, #fff); color: var(--ink, #111);
+  border: 1px solid var(--line, rgba(0, 0, 0, 0.12)); border-radius: 12px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.12);
+}
+.cookie__title { margin: 0; font-weight: 600; }
+.cookie__text { margin: 4px 0 0; color: var(--muted, #6b6b6b); font-size: 0.9375rem; line-height: 1.5; }
+.cookie__text a { color: inherit; text-decoration: underline; }
+.cookie__row { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (min-width: 640px) {
+  .cookie { left: 24px; right: auto; bottom: 24px; }
+}

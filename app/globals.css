@@ -9,6 +9,9 @@
 @source not "../.taste-skill";
 @source not "../shots";
 @source not "../public/assets";
+@source not "../public/assets-min";
+@source not "./components/CookieConsent.js";
+@source not "./components/cookie.css";
 @source not "../CLAUDE.md";
 @source not "../docs";
 

@@ -187,7 +187,7 @@ export default function Home() {
       >
         <div className="wrap">
           <p className="t-label">Our approach to AI</p>
-          <p className="mo-wh__text">
+          <p className="mo-wh__text" role="group">
             A model is one part of a product. We build the model, the data
             pipeline, the interface and the cloud it runs on as one team, so the
             system that passes the pilot is ready for{" "}

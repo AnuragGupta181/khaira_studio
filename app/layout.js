@@ -1,9 +1,10 @@
 import { Schibsted_Grotesk } from "next/font/google";
 import Script from "next/script";
+import { GoogleTagManager } from "@next/third-parties/google";
 import "./globals.css";
 import SiteHeader from "./components/SiteHeader";
 import SiteFooter from "./components/SiteFooter";
-import { AI_SERVICES, COMPANY, ENGINEERING_SERVICES, MAIN_ACTION, PRODUCTS, SITE_URL } from "@/lib/site";
+import { AI_SERVICES, COMPANY, ENGINEERING_SERVICES, MAIN_ACTION, PRODUCTS, SITE_URL, GTM_ID } from "@/lib/site";
 
 const schibsted = Schibsted_Grotesk({
   subsets: ["latin"],
@@ -130,6 +131,8 @@ export default function RootLayout({ children }) {
       className={schibsted.variable}
       suppressHydrationWarning
     >
+      {/* Google Tag Manager: GA4 and other tags are set up inside the GTM container. */}
+      <GoogleTagManager gtmId={GTM_ID} />
       <head>
         {/* The design kit is plain CSS in public/assets, layered by kit.css. */}
         {/* eslint-disable-next-line @next/next/no-css-tags */}
@@ -144,6 +147,15 @@ export default function RootLayout({ children }) {
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }} />
       </head>
       <body>
+        <noscript>
+          <iframe
+            src={`https://www.googletagmanager.com/ns.html?id=${GTM_ID}`}
+            height="0"
+            width="0"
+            style={{ display: "none", visibility: "hidden" }}
+            title="Google Tag Manager"
+          />
+        </noscript>
         <SiteHeader />
         {children}
         <SiteFooter />

@@ -138,7 +138,7 @@ export default function ConsultancyPage() {
       <section className="section statement" id="review" data-moment="word-highlight" aria-label="How a review session runs">
         <div className="wrap">
           <p className="t-label">How a review session runs</p>
-          <p className="mo-wh__text">
+          <p className="mo-wh__text" role="group">
             You send what you have: diagrams, code or a plan in a document. Our engineering leads
             go through it with you, one to one, and we agree on <strong>what to change first</strong>.
           </p>

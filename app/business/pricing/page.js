@@ -12,7 +12,7 @@ import "./pricing.css";
 export const metadata = {
   title: "Engineering packages and pricing",
   description:
-    "Khaira Digital Solutions' engineering packages: a 4-week MVP sprint, an AI stack package and custom work for enterprise teams. Each is priced on request for your project.",
+    "Khaira Digital Solution's packages: a 4-week MVP sprint, an AI stack package and custom enterprise work. Each is priced on request.",
   alternates: { canonical: "/business/pricing" },
 };
 

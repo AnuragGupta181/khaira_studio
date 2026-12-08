@@ -12,9 +12,9 @@ import { MAIN_ACTION } from "@/lib/site";
 import "./advertise.css";
 
 export const metadata = {
-  title: "Growth marketing for software products",
+  title: "Growth marketing for software",
   description:
-    "Growth marketing for SaaS and developer tools from Khaira Digital Solutions: product demos and onboarding docs, B2B campaigns, and engineering blogs and documentation.",
+    "Growth marketing for SaaS and developer tools from Khaira Digital Solution: product demos, onboarding docs, B2B campaigns and engineering blogs.",
   alternates: { canonical: "/advertise" },
 };
 

@@ -4,7 +4,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'Help centre',
   description:
-    'How a software or AI project with Khaira Digital Solutions Private Limited starts, runs and is billed.',
+    'How a software or AI project with Khaira Digital Solution Private Limited starts, runs and is billed.',
   alternates: { canonical: '/help' },
 };
 
@@ -14,7 +14,7 @@ const sections = [
     heading: '1. Getting started with a project',
     content: (
       <p>
-        Khaira Digital Solutions Private Limited provides end-to-end fullstack product development, AI model fine-tuning, web scraping, and cloud deployment. You can start a project by scheduling an engineering consultation or <a href="/#proposal">requesting a proposal</a>.
+        Khaira Digital Solution Private Limited provides end-to-end fullstack product development, AI model fine-tuning, web scraping, and cloud deployment. You can start a project by scheduling an engineering consultation or <a href="/#proposal">requesting a proposal</a>.
       </p>
     ),
   },
@@ -57,7 +57,7 @@ export default function HelpPage() {
   return (
     <LegalPageLayout
       title="Help centre"
-      subtitle="Common questions about software and AI projects with Khaira Digital Solutions Private Limited."
+      subtitle="Common questions about software and AI projects with Khaira Digital Solution Private Limited."
       lastUpdated="August 2026"
       sections={sections}
     />

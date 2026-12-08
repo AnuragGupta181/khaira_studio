@@ -2,7 +2,7 @@
 
 ## Project Structure
 
-This is the Khaira Digital Solutions marketing site, built with Next.js 15 App Router, React 19, and Tailwind CSS v4. Read `docs/plan.md` for current work and `CLAUDE.md` for architecture.
+This is the Khaira Digital Solution marketing site, built with Next.js 15 App Router, React 19, and Tailwind CSS v4. Read `docs/plan.md` for current work and `CLAUDE.md` for architecture.
 
 - `app/` contains routes, metadata, and route-specific CSS. Shared components live in `app/components/`. The API routes under `app/api/` are stubs.
 - `lib/site.js` holds shared company details, homepage copy, service and product data, and FAQ entries.

@@ -3,7 +3,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'PII and SPI data policy',
   description:
-    'How Khaira Digital Solutions Private Limited collects, stores, keeps and erases personally identifiable and sensitive personal information.',
+    'How Khaira Digital Solution Private Limited collects, stores, keeps and erases personally identifiable and sensitive personal information.',
   alternates: { canonical: '/legal/pii-spi-policy' },
 };
 
@@ -22,7 +22,7 @@ const sections = [
     heading: '2. Scope of PII and SPI handling',
     content: (
       <>
-        <p>Khaira Digital Solutions Private Limited collects PII / SPI strictly for verified business transactions:</p>
+        <p>Khaira Digital Solution Private Limited collects PII / SPI strictly for verified business transactions:</p>
         <ul>
           <li>Client onboarding, invoicing, GST compliance details</li>
           <li>Voiceover artist and freelancer contracts, payment details</li>
@@ -56,7 +56,7 @@ export default function PiiSpiPolicyPage() {
   return (
     <LegalPageLayout
       title="PII and SPI data policy"
-      subtitle="How Khaira Digital Solutions Private Limited safeguards personally identifiable and sensitive personal information."
+      subtitle="How Khaira Digital Solution Private Limited safeguards personally identifiable and sensitive personal information."
       lastUpdated="August 2026"
       sections={sections}
     />

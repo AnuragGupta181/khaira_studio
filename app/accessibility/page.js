@@ -3,7 +3,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'Accessibility statement',
   description:
-    'The accessibility standard this website follows and how to report a barrier to Khaira Digital Solutions Private Limited.',
+    'The accessibility standard this website follows and how to report a barrier to Khaira Digital Solution Private Limited.',
   alternates: { canonical: '/accessibility' },
 };
 
@@ -13,7 +13,7 @@ const sections = [
     heading: '1. Our accessibility commitment',
     content: (
       <p>
-        Khaira Digital Solutions Private Limited is committed to ensuring digital accessibility for people of all abilities. We continuously improve user experience across our digital web applications and media content by applying WCAG 2.1 AA accessibility guidelines.
+        Khaira Digital Solution Private Limited is committed to ensuring digital accessibility for people of all abilities. We continuously improve user experience across our digital web applications and media content by applying WCAG 2.1 AA accessibility guidelines.
       </p>
     ),
   },
@@ -48,7 +48,7 @@ export default function AccessibilityPage() {
   return (
     <LegalPageLayout
       title="Accessibility statement"
-      subtitle="Our commitment to inclusive digital design and accessibility standards at Khaira Digital Solutions Private Limited."
+      subtitle="Our commitment to inclusive digital design and accessibility standards at Khaira Digital Solution Private Limited."
       lastUpdated="August 2026"
       sections={sections}
     />

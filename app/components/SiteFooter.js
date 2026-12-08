@@ -31,7 +31,7 @@ export default function SiteFooter() {
             <div className="span-4 stack-4">
               <a className="nav__logo" href="/#top">
                 <BrandMark />
-                <span className="brand-name">Khaira Digital Solutions <span className="brand-name__suffix">Private Limited</span></span>
+                <span className="brand-name">Khaira Digital Solution <span className="brand-name__suffix">Private Limited</span></span>
               </a>
               <p className="footer__lede">
                 AI and software engineering. A remote team, working with clients anywhere.

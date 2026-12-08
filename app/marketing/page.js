@@ -14,7 +14,7 @@ import "./marketing.css";
 export const metadata = {
   title: "Digital marketing services",
   description:
-    "Digital marketing from Khaira Digital Solutions: ad campaigns on Meta, Instagram, LinkedIn and YouTube, search engine optimisation, video scripts and brand design.",
+    "Digital marketing from Khaira Digital Solution: ad campaigns on Meta, Instagram, LinkedIn and YouTube, SEO, video scripts and brand design.",
   alternates: { canonical: "/marketing" },
 };
 

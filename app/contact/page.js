@@ -11,9 +11,9 @@ import { COMPANY, FAQ, MAIN_ACTION, PRODUCTS } from "@/lib/site";
 import "./contact.css";
 
 export const metadata = {
-  title: "Contact Khaira Digital Solutions",
+  title: "Contact Khaira Digital Solution",
   description:
-    "Send Khaira Digital Solutions a brief for an AI model, an app or a cloud project. We work remotely with teams anywhere and reply by email with questions or a first plan.",
+    "Send Khaira Digital Solution a brief for an AI model, an app or a cloud project. We work remotely and reply by email with questions or a first plan.",
   alternates: { canonical: "/contact" },
 };
 

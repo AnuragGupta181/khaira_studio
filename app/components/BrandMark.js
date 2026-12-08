@@ -1,4 +1,4 @@
-// The Khaira Digital Solutions symbol, the Pixel K: a vector stem and arm whose leg resolves into two pixels.
+// The Khaira Digital Solution symbol, the Pixel K: a vector stem and arm whose leg resolves into two pixels.
 // Masters and lockups live in brand/. The stem takes the text colour; the pixels take the brand blue
 // (a lighter blue on dark grounds, see globals.css).
 export default function BrandMark() {

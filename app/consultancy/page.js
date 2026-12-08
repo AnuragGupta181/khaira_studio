@@ -12,7 +12,7 @@ import "./consultancy.css";
 export const metadata = {
   title: "Architecture and AI consultancy",
   description:
-    "Architecture and AI consultancy from Khaira Digital Solutions: a one-to-one review of your system design, LLM plan or cloud setup with the engineers who build them.",
+    "Architecture and AI consultancy from Khaira Digital Solution: a one-to-one review of your system design, LLM plan or cloud setup.",
   alternates: { canonical: "/consultancy" },
 };
 

@@ -2,7 +2,7 @@
 
 As of 2026-12-07. Committed and merged to `main` (`b15f15b`), deployed to Vercel production. The task list is in [plan.md](plan.md).
 
-Every page of the site now runs on the design kit, and the company name reads "Khaira Digital Solutions" everywhere on the site.
+Every page of the site now runs on the design kit, and the company name reads "Khaira Digital Solution" everywhere on the site.
 
 ## Pages
 
@@ -33,7 +33,7 @@ Details of each page (files, hero, moment, pictures) are in [pages.md](pages.md)
 
 ## Rename
 
-The site never says "Khaira Studio" any more: page copy, titles, descriptions, Open Graph, JSON-LD, alt text, `app/icon.svg` and `public/share.jpg` all use "Khaira Digital Solutions". The header and footer show the brand mark beside a two-line name, "Khaira Digital Solutions" over "Private Limited".
+The site never says "Khaira Studio" any more: page copy, titles, descriptions, Open Graph, JSON-LD, alt text, `app/icon.svg` and `public/share.jpg` all use "Khaira Digital Solution". The header and footer show the brand mark beside a two-line name, "Khaira Digital Solution" over "Private Limited".
 
 Still showing the old name, by choice: the brag video in `brag-output/`, and the logo lockup SVGs in `brand/` (not used on the site).
 

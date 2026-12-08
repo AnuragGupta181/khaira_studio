@@ -13,7 +13,7 @@ import "./about.css";
 export const metadata = {
   title: "About us",
   description:
-    "Khaira Digital Solutions is a remote team that builds AI and software end to end: fine-tuned Llama and Mistral models, RAG search, agents, and the apps and cloud around them.",
+    "Khaira Digital Solution is a remote team building AI and software end to end: fine-tuned Llama and Mistral models, RAG search, agents, apps and cloud.",
   alternates: { canonical: "/about" },
 };
 

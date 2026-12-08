@@ -17,7 +17,7 @@ export default function LegalPageLayout({ title, subtitle, lastUpdated, sections
           {subtitle && <p className="legal__lead">{subtitle}</p>}
           {lastUpdated && (
             <p className="legal__meta">
-              Last updated {lastUpdated}. Khaira Digital Solutions Private Limited.
+              Last updated {lastUpdated}. Khaira Digital Solution Private Limited.
             </p>
           )}
         </header>

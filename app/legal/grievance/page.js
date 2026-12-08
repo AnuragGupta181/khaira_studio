@@ -3,7 +3,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'Grievance redressal',
   description:
-    'How to submit a grievance to Khaira Digital Solutions Private Limited, who handles it, and how fast you get a reply.',
+    'How to submit a grievance to Khaira Digital Solution Private Limited, who handles it, and how fast you get a reply.',
   alternates: { canonical: '/legal/grievance' },
 };
 
@@ -13,7 +13,7 @@ const sections = [
     heading: '1. Grievance redressal mechanism',
     content: (
       <p>
-        In accordance with Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules and IT Act provisions, Khaira Digital Solutions Private Limited maintains a dedicated Grievance Redressal mechanism to resolve client or user concerns promptly.
+        In accordance with Information Technology (Intermediary Guidelines and Digital Media Ethics Code) Rules and IT Act provisions, Khaira Digital Solution Private Limited maintains a dedicated Grievance Redressal mechanism to resolve client or user concerns promptly.
       </p>
     ),
   },
@@ -39,7 +39,7 @@ const sections = [
       <address>
         <strong>Grievance Officer</strong>
         <br />
-        Khaira Digital Solutions Private Limited
+        Khaira Digital Solution Private Limited
         <br />
         Official email: <a href="mailto:admin@khairadigital.com">admin@khairadigital.com</a>
       </address>
@@ -60,7 +60,7 @@ export default function GrievancePage() {
   return (
     <LegalPageLayout
       title="Grievance redressal"
-      subtitle="The official grievance process and contact for Khaira Digital Solutions Private Limited."
+      subtitle="The official grievance process and contact for Khaira Digital Solution Private Limited."
       lastUpdated="August 2026"
       sections={sections}
     />

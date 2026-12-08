@@ -33,7 +33,7 @@ export default function SiteHeader() {
         <a className="skip-link" href="#top">Skip to content</a>
         <a className="nav__logo" href="/#top">
           <BrandMark />
-          <span className="brand-name">Khaira Digital Solutions <span className="brand-name__suffix">Private Limited</span></span>
+          <span className="brand-name">Khaira Digital Solution <span className="brand-name__suffix">Private Limited</span></span>
         </a>
         <nav className="nav__links" aria-label="Main">
           <div className="nav__item">

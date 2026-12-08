@@ -14,12 +14,12 @@ const schibsted = Schibsted_Grotesk({
 export const metadata = {
   metadataBase: new URL(SITE_URL),
   title: {
-    default: "Khaira Digital Solutions: AI and software, built for real users",
-    template: "%s | Khaira Digital Solutions",
+    default: "Khaira Digital Solution: AI and software, built for real users",
+    template: "%s | Khaira Digital Solution",
   },
   description:
-    "Khaira Digital Solutions fine-tunes open-source LLMs, builds RAG search and AI agents, and ships web, mobile and cloud software for companies, as a remote engineering team.",
-  applicationName: "Khaira Digital Solutions",
+    "Khaira Digital Solution fine-tunes open-source LLMs, builds RAG search and AI agents, and ships web, mobile and cloud software as a remote team.",
+  applicationName: "Khaira Digital Solution",
   authors: [{ name: COMPANY.legalName, url: SITE_URL }],
   creator: COMPANY.legalName,
   publisher: COMPANY.legalName,
@@ -32,16 +32,16 @@ export const metadata = {
   openGraph: {
     type: "website",
     url: SITE_URL,
-    siteName: "Khaira Digital Solutions",
-    title: "Khaira Digital Solutions: AI and software, built for real users",
+    siteName: "Khaira Digital Solution",
+    title: "Khaira Digital Solution: AI and software for real users",
     description:
       "LLM fine-tuning, RAG search, AI agents and the web, mobile and cloud software around them. Builders of CityWeaver and Write Here.",
-    images: [{ url: "/share.jpg", width: 1440, height: 900, alt: "Khaira Digital Solutions, AI and software built for real users" }],
+    images: [{ url: "/share.jpg", width: 1440, height: 900, alt: "Khaira Digital Solution, AI and software built for real users" }],
     locale: "en_IN",
   },
   twitter: {
     card: "summary_large_image",
-    title: "Khaira Digital Solutions: AI and software, built for real users",
+    title: "Khaira Digital Solution: AI and software for real users",
     description: "LLM fine-tuning, RAG search, AI agents, and web, mobile and cloud engineering.",
     images: ["/share.jpg"],
   },
@@ -72,7 +72,7 @@ const jsonLd = {
       image: `${SITE_URL}/share.jpg`,
       email: COMPANY.email,
       description:
-        "AI and software engineering studio: LLM fine-tuning, RAG search, AI agents, machine learning, workflow automation, fullstack, mobile, cloud and data engineering.",
+        "AI and software engineering team: LLM fine-tuning, RAG search, AI agents, ML, workflow automation, fullstack, mobile, cloud and data engineering.",
       address: { "@type": "PostalAddress", ...COMPANY.postal },
       areaServed: "IN",
       knowsAbout: ["Large language models", "Retrieval-augmented generation", "AI agents", "Machine learning", "Cloud computing", "Web development"],

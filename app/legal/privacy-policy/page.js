@@ -3,7 +3,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'Privacy policy',
   description:
-    'How Khaira Digital Solutions Private Limited collects, uses and protects your personal data and project files.',
+    'How Khaira Digital Solution Private Limited collects, uses and protects your personal data and project files.',
   alternates: { canonical: '/legal/privacy-policy' },
 };
 
@@ -39,7 +39,7 @@ const sections = [
     heading: '3. Information sharing and third parties',
     content: (
       <p>
-        Khaira Digital Solutions Private Limited does not sell or rent personal information to third parties. We may share information with trusted third-party service providers (such as hosting infrastructure, payment gateways, and communication tools) bound by strict confidentiality obligations, or when required by law, subpoena, or government authority.
+        Khaira Digital Solution Private Limited does not sell or rent personal information to third parties. We may share information with trusted third-party service providers (such as hosting infrastructure, payment gateways, and communication tools) bound by strict confidentiality obligations, or when required by law, subpoena, or government authority.
       </p>
     ),
   },
@@ -80,7 +80,7 @@ const sections = [
         <address>
           <strong>Data Protection Officer</strong>
           <br />
-          Khaira Digital Solutions Private Limited
+          Khaira Digital Solution Private Limited
           <br />
           Email: <a href="mailto:admin@khairadigital.com">admin@khairadigital.com</a>
         </address>
@@ -93,7 +93,7 @@ export default function PrivacyPolicyPage() {
   return (
     <LegalPageLayout
       title="Privacy policy"
-      subtitle="How Khaira Digital Solutions Private Limited collects, uses and safeguards your data and creative assets."
+      subtitle="How Khaira Digital Solution Private Limited collects, uses and safeguards your data and creative assets."
       lastUpdated="August 2026"
       sections={sections}
     />

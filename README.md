@@ -1,6 +1,6 @@
 # Khaira Studio website
 
-Marketing site for Khaira Studio (Khaira Digital Solutions Private Limited), live at https://khairadigitalsolutions.com. Next.js 15 App Router, React 19, Tailwind CSS v4, pnpm.
+Marketing site for Khaira Studio (Khaira Digital Solution Private Limited), live at https://www.khairadigital.com. Next.js 15 App Router, React 19, Tailwind CSS v4, pnpm.
 
 ## Run it
 

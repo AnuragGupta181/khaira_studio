@@ -1,6 +1,6 @@
 # Docs
 
-Working notes for the Khaira Digital Solutions website. Start with `CLAUDE.md` at the repo root for the architecture; these files go deeper.
+Working notes for the Khaira Digital Solution website. Start with `CLAUDE.md` at the repo root for the architecture; these files go deeper.
 
 | File | What it covers |
 | --- | --- |

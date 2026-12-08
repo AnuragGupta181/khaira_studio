@@ -3,7 +3,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'Report abuse',
   description:
-    'How to report copyright infringement, impersonation or abuse involving Khaira Digital Solutions Private Limited.',
+    'How to report copyright infringement, impersonation or abuse involving Khaira Digital Solution Private Limited.',
   alternates: { canonical: '/report-abuse' },
 };
 
@@ -13,7 +13,7 @@ const sections = [
     heading: '1. Zero-tolerance abuse policy',
     content: (
       <p>
-        Khaira Digital Solutions Private Limited maintains a strict zero-tolerance policy against copyright infringement, unauthorized use of intellectual property, fraudulent impersonation, spam, or abusive communications across all official channels.
+        Khaira Digital Solution Private Limited maintains a strict zero-tolerance policy against copyright infringement, unauthorized use of intellectual property, fraudulent impersonation, spam, or abusive communications across all official channels.
       </p>
     ),
   },
@@ -46,7 +46,7 @@ export default function ReportAbusePage() {
   return (
     <LegalPageLayout
       title="Report abuse"
-      subtitle="Report copyright infringement, security concerns or abusive behaviour to Khaira Digital Solutions Private Limited."
+      subtitle="Report copyright infringement, security concerns or abusive behaviour to Khaira Digital Solution Private Limited."
       lastUpdated="August 2026"
       sections={sections}
     />

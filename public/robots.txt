@@ -3,7 +3,7 @@ User-agent: *
 Allow: /
 
 # Host
-Host: https://khairadigitalsolutions.com
+Host: https://www.khairadigital.com
 
 # Sitemaps
-Sitemap: https://khairadigitalsolutions.com/sitemap.xml
+Sitemap: https://www.khairadigital.com/sitemap.xml

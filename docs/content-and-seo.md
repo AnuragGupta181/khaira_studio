@@ -1,6 +1,6 @@
 # Content and SEO
 
-How to change the words, photos and search data of the Khaira Digital Solutions site.
+How to change the words, photos and search data of the Khaira Digital Solution site.
 
 ## Copy: `lib/site.js`
 
@@ -9,7 +9,7 @@ read from it. Edit text here, not in the JSX.
 
 | Export | Holds |
 |---|---|
-| `SITE_URL` | `https://khairadigitalsolutions.com` |
+| `SITE_URL` | `https://www.khairadigital.com` |
 | `COMPANY` | `brand`, `legalName`, `email`, `postal` (registered address, JSON-LD only) |
 | `MAIN_ACTION` | The main button: "Request a proposal" → `/#proposal` |
 | `AI_SERVICES`, `ENGINEERING_SERVICES` | `name`, `line`, `icon` (a file name in `public/icons/`) |
@@ -42,7 +42,7 @@ photos in use.
 
 ### Page metadata
 
-- Site defaults are in `app/layout.js` (`metadata`): title template `%s | Khaira Digital Solutions`, description,
+- Site defaults are in `app/layout.js` (`metadata`): title template `%s | Khaira Digital Solution`, description,
   canonical, Open Graph, Twitter card, robots.
 - Each inner page exports its own `metadata` (`title`, `description`). Set both when adding a page.
 - Share image: `public/share.jpg` (1440×900, a homepage screenshot). Retake it when the hero or logo changes.

@@ -3,7 +3,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'Refund and cancellation policy',
   description:
-    'Project cancellations, refunds by stage, revision cycles and refund timing at Khaira Digital Solutions Private Limited.',
+    'Project cancellations, refunds by stage, revision cycles and refund timing at Khaira Digital Solution Private Limited.',
   alternates: { canonical: '/legal/refund-policy' },
 };
 
@@ -55,7 +55,7 @@ export default function RefundPolicyPage() {
   return (
     <LegalPageLayout
       title="Refund and cancellation policy"
-      subtitle="Project cancellations, refunds and revision cycles at Khaira Digital Solutions Private Limited."
+      subtitle="Project cancellations, refunds and revision cycles at Khaira Digital Solution Private Limited."
       lastUpdated="August 2026"
       sections={sections}
     />

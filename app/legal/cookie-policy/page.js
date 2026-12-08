@@ -3,7 +3,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'Cookie policy',
   description:
-    'How Khaira Digital Solutions Private Limited uses cookies and browser tracking on this website, and how to turn them off.',
+    'How Khaira Digital Solution Private Limited uses cookies and browser tracking on this website, and how to turn them off.',
   alternates: { canonical: '/legal/cookie-policy' },
 };
 
@@ -47,7 +47,7 @@ export default function CookiePolicyPage() {
   return (
     <LegalPageLayout
       title="Cookie policy"
-      subtitle="How cookies and browser tracking technologies are used by Khaira Digital Solutions Private Limited."
+      subtitle="How cookies and browser tracking technologies are used by Khaira Digital Solution Private Limited."
       lastUpdated="August 2026"
       sections={sections}
     />

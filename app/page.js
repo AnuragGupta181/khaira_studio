@@ -23,7 +23,7 @@ import "./home.css";
 
 export const metadata = {
   title: {
-    absolute: "Khaira Digital Solutions: AI and software, built for real users",
+    absolute: "Khaira Digital Solution: AI and software, built for real users",
   },
   alternates: { canonical: "/" },
 };

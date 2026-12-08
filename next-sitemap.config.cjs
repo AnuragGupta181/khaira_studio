@@ -1,5 +1,5 @@
 module.exports = {
-  siteUrl: 'https://khairadigitalsolutions.com',
+  siteUrl: 'https://www.khairadigital.com',
   generateRobotsTxt: true,
   generateIndexSitemap: false,
   sitemapSize: 7000,

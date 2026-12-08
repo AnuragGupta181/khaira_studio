@@ -3,7 +3,7 @@ import LegalPageLayout from '@/app/components/LegalPageLayout';
 export const metadata = {
   title: 'Data sharing policy',
   description:
-    'When and why Khaira Digital Solutions Private Limited shares data with third parties, and what it never shares.',
+    'When and why Khaira Digital Solution Private Limited shares data with third parties, and what it never shares.',
   alternates: { canonical: '/legal/data-sharing' },
 };
 
@@ -13,7 +13,7 @@ const sections = [
     heading: '1. Overview of the data sharing policy',
     content: (
       <p>
-        At Khaira Digital Solutions Private Limited, we prioritize maintaining client data privacy and confidentiality. This Data Sharing Policy outlines how, when, and why personal or commercial data may be shared with trusted third parties during service delivery.
+        At Khaira Digital Solution Private Limited, we prioritize maintaining client data privacy and confidentiality. This Data Sharing Policy outlines how, when, and why personal or commercial data may be shared with trusted third parties during service delivery.
       </p>
     ),
   },
@@ -46,7 +46,7 @@ const sections = [
     heading: '4. Absolute no-sale commitment',
     content: (
       <p>
-        Khaira Digital Solutions Private Limited under no circumstances sells, leases, trades, or monetizes client contact lists, business metrics, or media assets to external advertising brokerages or third parties.
+        Khaira Digital Solution Private Limited under no circumstances sells, leases, trades, or monetizes client contact lists, business metrics, or media assets to external advertising brokerages or third parties.
       </p>
     ),
   },
@@ -56,7 +56,7 @@ export default function DataSharingPage() {
   return (
     <LegalPageLayout
       title="Data sharing policy"
-      subtitle="How data is transmitted and protected across partner networks by Khaira Digital Solutions Private Limited."
+      subtitle="How data is transmitted and protected across partner networks by Khaira Digital Solution Private Limited."
       lastUpdated="August 2026"
       sections={sections}
     />

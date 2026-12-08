@@ -12,9 +12,9 @@ import ProductCarousel from "../components/ProductCarousel";
 import "./projects.css";
 
 export const metadata = {
-  title: "Projects: platforms for cities, schools and shops",
+  title: "Projects: platforms for cities and schools",
   description:
-    "CityWeaver, Write Here and GroLo: three web and mobile platforms Khaira Digital Solutions designed, built and runs, with their real screens and stacks.",
+    "CityWeaver, Write Here and GroLo: three web and mobile platforms Khaira Digital Solution designed, built and runs, with their real screens and stacks.",
   alternates: { canonical: "/projects" },
 };
 

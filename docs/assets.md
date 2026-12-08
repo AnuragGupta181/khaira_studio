@@ -15,7 +15,7 @@ Drawn in code with the anidoodle skill, in one isometric style: white page, navy
 | `consultancy.webp` | `consultancy.ts` | App, API, database and model blocks, a review checklist | Consultancy |
 | `marketing.webp` | `marketing.ts` | Search results, a social post on a phone, rising bars | Marketing |
 
-In page copy, do not describe them as "drawn in code": the kit's placeholder checker flags that phrase and outlines the text in red. Say "our own, drawn by Khaira Digital Solutions".
+In page copy, do not describe them as "drawn in code": the kit's placeholder checker flags that phrase and outlines the text in red. Say "our own, drawn by Khaira Digital Solution".
 
 Shared parts are in `khairaKit.ts`. Each still needs a host file, `src/hosts/page-<name>.ts`.
 
@@ -60,7 +60,7 @@ The client's own screens. Originals are in `public/cityweaver/` and `public/teac
 ## Brand
 
 - Symbol: the Pixel K, `app/components/BrandMark.js`. Its pixels use `--p-accent`, a lighter blue on dark grounds.
-- Name: "Khaira Digital Solutions" over "Private Limited" (`.brand-name` in `app/globals.css`). Never "Khaira Studio".
+- Name: "Khaira Digital Solution" over "Private Limited" (`.brand-name` in `app/globals.css`). Never "Khaira Studio".
 - Favicons: `app/icon.svg`, `app/favicon.ico`, `app/apple-icon.png`. JSON-LD logo: `public/brand/khaira-logo-512.png`.
 - Share image: `public/share.jpg`, the homepage hero tile at 1440x900.
 - Source files and rules: `brand/README.md`; rebuild with `python3 brand/source/build_brand.py .`. The lockup SVGs there still draw the old wordmark.
@@ -71,4 +71,4 @@ The client's own screens. Originals are in `public/cityweaver/` and `public/teac
 - Used in the `#film` section of `app/page.js` (click to play, `preload="none"`, no autoplay). Styles at the end of `app/home.css`.
 - Source: `brag-output/work/` (git-ignored; keep a local copy): `video.html` draws every frame from time, `music.py` makes `music.wav`, `manim/pipeline.py` is scene 2.
 - Re-render: `CHROME_PROFILE=<temp folder outside the repo> node capture.mjs <out> all`, then `ffmpeg -framerate 30 -i <out>/%04d.png -i music.wav -c:v libx264 -crf 23 -pix_fmt yuv420p -c:a aac -movflags +faststart -shortest khaira-film.mp4`. Copy frame 75 over frame 0 first so the poster is the idle thumbnail.
-- Name rule: the film says "Khaira Digital Solutions", never "Khaira Studio".
+- Name rule: the film says "Khaira Digital Solution", never "Khaira Studio".

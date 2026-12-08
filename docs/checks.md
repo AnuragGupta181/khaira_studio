@@ -68,7 +68,7 @@ A waiver that matches no open finding is ignored and the gate says so.
 
 ## Placeholder checker
 
-The kit outlines text it reads as a placeholder with a red dashed box on the live page. The phrase "drawn in code" trips it; write "our own, drawn by Khaira Digital Solutions" instead.
+The kit outlines text it reads as a placeholder with a red dashed box on the live page. The phrase "drawn in code" trips it; write "our own, drawn by Khaira Digital Solution" instead.
 
 ## Dealing a page's parts
 

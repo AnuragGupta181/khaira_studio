@@ -1,6 +1,6 @@
 # Plan
 
-Live task list for the Khaira Digital Solutions website. Every agent and person reads this before starting and updates it as work moves.
+Live task list for the Khaira Digital Solution website. Every agent and person reads this before starting and updates it as work moves.
 
 Last updated: 2026-12-07 (after deploy of `b15f15b`).
 
@@ -13,7 +13,7 @@ Last updated: 2026-12-07 (after deploy of `b15f15b`).
 - One dev server only (`pnpm dev` on :3000). A second one shares `.next/` and both return 500s.
 - Do not edit `public/assets/` (vendored kit). Put fixes in page CSS or at the end of `app/globals.css`.
 - Do not edit `CLAUDE.md` unless the user asks.
-- Never write "Khaira Studio". The name is "Khaira Digital Solutions".
+- Never write "Khaira Studio". The name is "Khaira Digital Solution".
 
 ## Done
 
@@ -23,7 +23,7 @@ Last updated: 2026-12-07 (after deploy of `b15f15b`).
 - [x] Pixel K brand mark, favicon, apple icon, JSON-LD logo (`4554e23`)
 - [x] Inner pages on the kit: about, projects, contact, consultancy, marketing, advertise, pricing (`b15f15b`)
 - [x] Legal and support pages on one shared layout (`b15f15b`)
-- [x] Rename to "Khaira Digital Solutions" in copy, metadata, alt text and icons (`b15f15b`)
+- [x] Rename to "Khaira Digital Solution" in copy, metadata, alt text and icons (`b15f15b`)
 - [x] Docs folder: README, redesign-status, pages, assets, checks, content-and-seo, responsive (`b15f15b`)
 
 ### Responsive and UI bugs
@@ -56,9 +56,9 @@ Nothing is assigned. Past helpers (`khaira-studio-7b`: inner pages and docs) hav
 ## To do
 
 ### SEO
-- [ ] Film: the closing scene shows `khairadigital.com`. If the real domain is `khairadigitalsolutions.com`, change `brag-output/work/video.html` and re-render (steps in `docs/assets.md`).
+- [x] Film: the closing scene shows `khairadigital.com`, which matches the real domain. No change needed.
 - [ ] Add `VideoObject` JSON-LD for the film once the domain is settled.
-- [ ] Decide the real domain. Vercel serves `khairadigital.com` and `www.khairadigital.com`. `CLAUDE.md`, `lib/site.js` and the sitemap say `khairadigitalsolutions.com`, which did not resolve to Vercel when checked. Fix the domain in Vercel or the site URL in code, not both blindly.
+- [x] Real domain decided: `https://www.khairadigital.com`. Code, sitemap and robots now use it.
 - [ ] Put the site URL in one place. It is still hardcoded in `next-sitemap.config.cjs` and `app/robots.js` besides `lib/site.js` (`SITE_URL`).
 - [ ] Keep the route list in `app/sitemap.js` in step with the pages (hand-maintained).
 - [ ] Check every page has a unique title, description, canonical, Open Graph and Twitter card (see `docs/content-and-seo.md`).

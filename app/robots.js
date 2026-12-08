@@ -5,6 +5,6 @@ export default function robots() {
       allow: '/',
       disallow: ['/private/'],
     },
-    sitemap: 'https://khairadigitalsolutions.com/sitemap.xml',
+    sitemap: 'https://www.khairadigital.com/sitemap.xml',
   };
 }
